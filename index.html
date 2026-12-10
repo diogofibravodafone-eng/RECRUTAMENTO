@@ -3,845 +3,508 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Supreme — Recrutamento Vodafone, Repsol &amp; Prosegur | Coimbra</title>
-<meta name="description" content="1 consultor, 3 empresas. Junta-te à equipa que gere clientes Vodafone, Repsol e Prosegur. Contacto por email, WhatsApp e chamada. Part-time (20h), full-time (35h) ou freelancer.">
-
-<!-- Open Graph: usado pelo Facebook/Instagram para gerar a pré-visualização do link -->
+<title>Supreme — Assistente Comercial | Vodafone, Repsol & Prosegur | Coimbra</title>
+<meta name="description" content="Gere uma carteira de clientes Vodafone, Repsol e Prosegur com leads qualificadas. Full-time 35h com horário flexível. Formação a 11 de janeiro de 2027, em Coimbra.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Supreme — Recrutamento Vodafone, Repsol e Prosegur | Coimbra">
-<meta property="og:description" content="1 consultor, 3 empresas: Vodafone, Repsol e Prosegur. A Supreme está a expandir a equipa que gere estas carteiras de clientes, com contacto por email, WhatsApp e chamada.">
+<meta property="og:title" content="Supreme — Assistente Comercial | Vodafone, Repsol & Prosegur | Coimbra">
+<meta property="og:description" content="3 marcas de topo, uma só carteira de clientes. 35h flexíveis, comissões competitivas e formação a 11 de janeiro.">
 <meta property="og:image" content="https://supreme-recrutamento.vercel.app/poster.jpg">
 <meta property="og:url" content="https://supreme-recrutamento.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-
-<!--
-  ============================================================
-  NOTAS PARA QUEM FOR PUBLICAR ESTA PÁGINA
-  ============================================================
-  1. SUPABASE: já vem com o URL e a chave publishable do projeto
-     configurados (os mesmos que já estavam a funcionar). Se um dia
-     migrares para outro projeto Supabase, troca SUPABASE_URL e
-     SUPABASE_ANON_KEY no <script> no fundo desta página.
-
-  2. NOVO CAMPO "morada": corre o ficheiro adicionar_morada.sql
-     no SQL Editor do Supabase (uma vez) para a tabela aceitar este
-     campo nas candidaturas novas.
-
-  3. VÍDEO: video.mp4 já está comprimido (~8.8MB), pronto a publicar.
-
-  4. CONTACTOS: não incluí telefone/WhatsApp no rodapé porque não
-     foram fornecidos — adiciona-os quando tiveres um número.
-  ============================================================
--->
+<meta name="theme-color" content="#0B0B0C">
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
   :root{
-    --bg: #FAF9F6;
-    --bg-alt: #FFFFFF;
-    --panel: #FFFFFF;
-    --panel-line: rgba(20,19,17,0.10);
-    --red: #E2213F;
-    --red-dark: #C0122F;
-    --red-tint: #FDECEE;
-    --gold: #B08D3E;
-    --gold-dark: #8C6F2E;
-    --gold-tint: #F7F1E3;
-    --ink: #1A1917;
-    --ink-muted: #6B6862;
-    --radius: 14px;
-    --max: 1120px;
+    --bg:#0B0B0C;
+    --bg2:#111113;
+    --card:#161618;
+    --line:rgba(255,255,255,.10);
+    --line-gold:rgba(212,175,95,.35);
+    --red:#E2213F;
+    --red-dark:#B8112C;
+    --gold:#D4AF5F;
+    --gold-soft:#E9D3A0;
+    --ink:#F5F3EE;
+    --muted:#A6A29A;
+    --radius:18px;
+    --max:1180px;
   }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Archivo',sans-serif;font-weight:900;line-height:1.04;margin:0;letter-spacing:-.02em}
+  a{color:inherit}
+  img,video{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  section{padding:84px 0}
+  .eyebrow{color:var(--gold);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.18em;margin-bottom:14px}
+  h2{font-size:clamp(32px,5vw,54px)}
+  .sec-lead{color:var(--muted);font-size:18px;max-width:58ch;margin-top:16px}
 
-  *{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior: auto; }
-    *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  }
+  /* BANNER + NAV */
+  .top-banner{background:linear-gradient(90deg,var(--red-dark),var(--red));color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:10px 16px;letter-spacing:.02em}
+  .top-banner b{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 24px;max-width:var(--max);margin:0 auto}
+  .logo-row{display:flex;align-items:center;gap:10px}
+  .logo{font-family:'Archivo',sans-serif;font-weight:900;font-size:22px;letter-spacing:.06em}
+  .logo span{color:var(--gold);font-size:12px;vertical-align:super}
+  .nav-links{display:none;gap:28px;font-size:14.5px;font-weight:500;color:var(--muted)}
+  .nav-links a{text-decoration:none}.nav-links a:hover{color:var(--ink)}
+  @media(min-width:900px){.nav-links{display:flex}}
 
-  body{
-    margin:0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 16px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 30px;border-radius:999px;border:none;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+  .btn-primary{background:var(--red);color:#fff;box-shadow:0 14px 34px -8px rgba(226,33,63,.6)}
+  .btn-primary:hover{background:#F02A49;transform:translateY(-2px);box-shadow:0 18px 40px -8px rgba(226,33,63,.75)}
+  .btn-gold{background:linear-gradient(135deg,#E9D3A0,#D4AF5F);color:#1a1405;box-shadow:0 14px 34px -10px rgba(212,175,95,.55)}
+  .btn-gold:hover{transform:translateY(-2px)}
+  .btn-small{padding:10px 20px;font-size:14px}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
 
-  h1,h2,h3{
-    font-family: 'Archivo', sans-serif;
-    font-weight: 900;
-    line-height: 1.08;
-    margin: 0;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
+  /* HERO */
+  .hero{position:relative;padding:72px 0 64px;overflow:hidden;background:
+    radial-gradient(900px 480px at 85% -10%,rgba(226,33,63,.22),transparent 60%),
+    radial-gradient(700px 420px at -5% 30%,rgba(212,175,95,.12),transparent 60%),var(--bg)}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.2fr .8fr;gap:64px}}
+  .brands{display:inline-flex;align-items:center;flex-wrap:wrap;gap:14px;border:1px solid var(--line-gold);background:rgba(212,175,95,.06);border-radius:999px;padding:9px 20px;margin-bottom:26px}
+  .brands span.n{font-family:'Archivo',sans-serif;font-weight:800;font-size:14px;letter-spacing:.04em}
+  .brands i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+  .hero h1{font-size:clamp(42px,7.4vw,92px);opacity:0;transform:translateY(16px);animation:rise .7s ease forwards}
+  .hero h1 em{font-style:normal;background:linear-gradient(135deg,#F3E2B6,#D4AF5F 55%,#B08D3E);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);margin-top:24px;max-width:54ch;opacity:0;transform:translateY(16px);animation:rise .7s .12s ease forwards}
+  .hero .lead b{color:var(--ink);font-weight:600}
+  .hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;transform:translateY(16px);animation:rise .7s .24s ease forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .countdown{margin-top:34px;display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;opacity:0;animation:rise .7s .36s ease forwards}
+  .cd-label{font-size:12.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);width:100%;font-weight:600}
+  .cd-box{min-width:78px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px}
+  .cd-box b{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-size:32px;line-height:1;color:var(--gold-soft)}
+  .cd-box span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 
-  a{ color: inherit; }
-  img,video{ max-width:100%; display:block; }
+  .video-frame{justify-self:center;width:min(320px,80vw);position:relative}
+  .video-frame::before{content:"";position:absolute;inset:-18px;border:1px solid var(--line-gold);border-radius:34px;pointer-events:none}
+  .video-frame::after{content:"";position:absolute;inset:auto -30px -30px auto;width:140px;height:140px;background:radial-gradient(circle,rgba(226,33,63,.5),transparent 70%);filter:blur(10px);z-index:-1}
+  .video-card{border-radius:26px;overflow:hidden;border:7px solid #1d1d20;background:#000;box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(212,175,95,.25)}
+  .video-card video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+  .video-caption{text-align:center;font-size:13px;color:var(--muted);margin-top:22px;min-height:18px;transition:opacity .3s}
 
-  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  /* STATS */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);padding:0}
+  .stats-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:860px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+  .stat{padding:34px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat b{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(34px,4.6vw,56px);line-height:1;background:linear-gradient(135deg,#F3E2B6,#D4AF5F);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 
-  :focus-visible{
-    outline: 2px solid var(--red);
-    outline-offset: 3px;
-  }
+  /* WHY */
+  .why-grid{margin-top:48px;display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:760px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1040px){.why-grid{grid-template-columns:repeat(3,1fr)}}
+  .why-card{background:linear-gradient(180deg,#19191b,#141416);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;transition:transform .2s,border-color .2s}
+  .why-card:hover{transform:translateY(-5px);border-color:var(--line-gold)}
+  .why-ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(212,175,95,.1);border:1px solid var(--line-gold);margin-bottom:20px;color:var(--gold)}
+  .why-card h3{font-size:22px;margin-bottom:10px}
+  .why-card p{margin:0;color:var(--muted);font-size:15.5px}
+  .why-card.hl{background:linear-gradient(160deg,rgba(226,33,63,.2),#141416 60%);border-color:rgba(226,33,63,.4)}
+  .why-card.hl .why-ico{background:rgba(226,33,63,.15);border-color:rgba(226,33,63,.5);color:#ff6b83}
 
-  /* ---------- NAV ---------- */
-  header.nav{
-    position: sticky; top:0; z-index: 50;
-    background: rgba(250,249,246,0.9);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--panel-line);
-  }
-  .nav-inner{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 14px 24px;
-    max-width: var(--max); margin:0 auto;
-    gap: 20px;
-  }
-  .logo-block{ display:flex; flex-direction:column; }
-  .logo-row{ display:flex; align-items:center; gap:8px; }
-  .logo{
-    font-family:'Archivo', sans-serif;
-    font-weight:900;
-    font-size: 21px;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-  }
-  .logo span{ color: var(--gold); font-size: 12px; vertical-align: super; }
-  .nav-sub{
-    font-size:11.5px; color:var(--ink-muted); margin-top:1px;
-  }
-  .nav-links{
-    display:none;
-    gap: 26px;
-    font-size: 14.5px;
-    font-weight: 500;
-    color: var(--ink-muted);
-  }
-  .nav-links a{ text-decoration:none; }
-  .nav-links a:hover{ color: var(--ink); }
-  @media(min-width: 860px){
-    .nav-links{ display:flex; }
-  }
+  /* PAY */
+  .pay{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pay-grid{display:grid;grid-template-columns:1fr;gap:42px;align-items:center}
+  @media(min-width:900px){.pay-grid{grid-template-columns:1fr 1fr;gap:70px}}
+  .pay-list{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+  .pay-item{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .pay-item .num{font-family:'Archivo',sans-serif;font-weight:900;font-size:26px;color:var(--gold);width:36px;flex:none}
+  .pay-item b{display:block;font-size:17px}
+  .pay-item span{font-size:14px;color:var(--muted)}
+  .pay-range{margin-top:26px;font-size:15px;color:var(--muted)}
+  .pay-range b{color:var(--gold-soft);font-family:'Archivo',sans-serif;font-size:20px}
 
-  .btn{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'IBM Plex Sans', sans-serif;
-    font-weight:600; font-size:15px;
-    padding: 12px 24px;
-    border-radius: 999px;
-    border: none; cursor:pointer;
-    text-decoration:none;
-    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
-    white-space: nowrap;
-  }
-  .btn-primary{
-    background: var(--red); color:#fff;
-    box-shadow: 0 8px 22px -4px rgba(226,33,63,0.42), 0 0 0 1px rgba(176,141,62,0.15);
-    letter-spacing: 0.01em;
-  }
-  .btn-primary:hover{ background: var(--red-dark); transform: translateY(-1px); box-shadow: 0 10px 26px -4px rgba(226,33,63,0.5), 0 0 0 1px rgba(176,141,62,0.25); }
-  .btn-gold{
-    background: var(--gold); color:#fff;
-    box-shadow: 0 8px 22px -4px rgba(176,141,62,0.45), 0 0 0 1px rgba(176,141,62,0.15);
-    letter-spacing: 0.01em;
-  }
-  .btn-gold:hover{ background: var(--gold-dark); transform: translateY(-1px); box-shadow: 0 10px 26px -4px rgba(176,141,62,0.55); }
-  .btn-small{ padding:9px 18px; font-size:13.5px; }
+  /* STEPS */
+  .steps{margin-top:48px;display:grid;grid-template-columns:1fr;gap:18px;counter-reset:s}
+  @media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;background:var(--card)}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:'Archivo',sans-serif;font-weight:900;font-size:44px;color:rgba(212,175,95,.35);display:block;margin-bottom:12px;line-height:1}
+  .step h3{font-size:20px;margin-bottom:8px}
+  .step p{margin:0;font-size:15px;color:var(--muted)}
+  .step.on{border-color:var(--red);background:linear-gradient(160deg,rgba(226,33,63,.16),var(--card))}
+  .step.on::before{color:var(--red)}
 
-  /* ---------- HERO ---------- */
-  .hero{ padding: 40px 0 36px; }
-  .hero-grid{
-    display:grid; grid-template-columns: 1fr; gap: 32px;
-    align-items:start;
-  }
-  .hero-eyebrow{
-    color: var(--gold); font-weight:700; font-size:12.5px; margin-bottom:10px;
-    text-transform: uppercase; letter-spacing: 0.12em;
-  }
-  .hero-stat-badge{
-    display:inline-block;
-    margin-top:14px;
-    font-family:'Archivo', sans-serif;
-    font-weight:800; font-size:13.5px;
-    color: var(--gold-dark);
-    background: var(--gold-tint);
-    border: 1px solid rgba(176,141,62,0.25);
-    padding:6px 14px; border-radius:999px;
-  }
-  .hero h1{
-    font-size: clamp(30px, 5.5vw, 46px);
-    opacity: 0; transform: translateY(12px);
-    animation: hero-rise .6s ease forwards;
-  }
-  .two-types-note{
-    font-size: 13px; color: var(--ink-muted); font-style: italic;
-    margin-top: 10px; max-width: 50ch; line-height: 1.5;
-    opacity: 0; transform: translateY(12px);
-    animation: hero-rise .6s .08s ease forwards;
-  }
-  .hero p.lead{
-    font-size: 17px; color: var(--ink-muted); margin-top:14px; max-width:52ch;
-    opacity: 0; transform: translateY(12px);
-    animation: hero-rise .6s .16s ease forwards;
-  }
-  .hero-cta{
-    margin-top: 22px; display:flex; align-items:center; gap:22px; flex-wrap:wrap;
-  }
-  .hero-points{
-    list-style:none; margin: 16px 0 0; padding:0;
-    display:flex; flex-direction:column; gap:8px;
-  }
-  .hero-points li{
-    display:flex; align-items:flex-start; gap:9px;
-    font-size:14.5px; font-weight:600; color: var(--ink);
-  }
-  .hero-points li::before{
-    content:"✓"; color: var(--gold); font-weight:800; flex:none; line-height:1.4;
-  }
-  .hero-cta a.ghost{
-    font-size:14.5px; font-weight:600; color: var(--ink-muted);
-    text-decoration:none; border-bottom:1px solid var(--panel-line);
-    padding-bottom:2px;
-  }
-  .hero-cta a.ghost:hover{ color: var(--ink); border-color: var(--ink-muted); }
-  .hero-office{
-    margin-top: 18px; font-size:13.5px; color: var(--ink-muted);
-  }
-  .hero-office b{ color: var(--ink); font-weight:600; }
+  /* MANIFESTO */
+  .manifesto{padding:110px 0;text-align:center;background:radial-gradient(700px 300px at 50% 50%,rgba(226,33,63,.18),transparent 70%),#070708;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .manifesto p{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(32px,5.8vw,72px);line-height:1.08;letter-spacing:-.02em;margin:0}
+  .manifesto p em{font-style:normal;color:var(--gold)}
+  .manifesto small{display:block;margin-top:26px;color:var(--muted);font-size:16px;max-width:52ch;margin-left:auto;margin-right:auto}
 
-  .video-frame{
-    position:relative;
-    justify-self:center;
-    width: min(300px, 78vw);
-    transform: rotate(-2deg);
-  }
-  .video-frame::before{
-    content:"";
-    position:absolute; inset:-14px;
-    border: 1px solid rgba(176,141,62,0.3);
-    border-radius: 22px;
-    pointer-events:none;
-  }
-  .video-card{
-    position:relative;
-    border-radius:16px;
-    overflow:hidden;
-    border: 6px solid #161513;
-    background:#000;
-    box-shadow: 0 40px 70px -24px rgba(20,19,17,0.45), 0 0 0 1px rgba(176,141,62,0.12);
-  }
-  .video-card video{ width:100%; aspect-ratio: 9/16; object-fit:cover; display:block; background:#000;}
-  .play-btn{
-    position:absolute; inset:0;
-    display:flex; align-items:center; justify-content:center;
-    background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.45));
-    border:none; cursor:pointer; padding:0;
-  }
-  .play-btn .circle{
-    width:64px; height:64px; border-radius:50%;
-    background: rgba(255,255,255,0.16);
-    border: 1.5px solid rgba(255,255,255,0.6);
-    backdrop-filter: blur(4px);
-    display:flex; align-items:center; justify-content:center;
-    transition: transform .15s ease, background .15s ease;
-  }
-  .play-btn:hover .circle{ transform: scale(1.06); background: rgba(255,255,255,0.26); }
-  .play-btn.hidden{ display:none; }
-  .video-caption{
-    text-align:center; font-size:12.5px; color: var(--ink-muted); margin-top:14px;
-    transition: opacity .3s ease;
-    min-height: 16px;
-  }
+  /* FAQ + FORM */
+  .combo-grid{display:grid;grid-template-columns:1fr;gap:56px}
+  @media(min-width:980px){.combo-grid{grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}}
+  .faq-list{margin-top:30px;display:flex;flex-direction:column;gap:12px}
+  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .faq-item summary{cursor:pointer;list-style:none;padding:20px 22px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item .plus{color:var(--gold);font-size:22px;font-weight:400;transition:transform .2s}
+  .faq-item[open] .plus{transform:rotate(45deg)}
+  .faq-item p{margin:0;padding:0 22px 20px;color:var(--muted);font-size:15.5px}
 
-  @media(min-width: 900px){
-    .hero-grid{ grid-template-columns: 1.15fr 0.85fr; gap: 60px; }
-    .video-frame{ justify-self:end; width: min(320px, 100%); }
-  }
+  .form-card{margin-top:28px;background:linear-gradient(180deg,#19191b,#131315);border:1px solid var(--line-gold);border-radius:22px;padding:30px 26px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+  .field{margin-bottom:18px}
+  .field-row{display:grid;grid-template-columns:1fr;gap:0 16px}
+  @media(min-width:640px){.field-row{grid-template-columns:1fr 1fr}}
+  label,legend{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px;color:var(--gold-soft)}
+  .hint{color:var(--muted);font-weight:400}
+  input[type=text],input[type=tel],textarea{width:100%;background:#0d0d0f;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-family:inherit;font-size:16px;padding:14px 16px}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  fieldset{border:0;padding:0;margin:0 0 18px}
+  .radio-row{display:flex;flex-wrap:wrap;gap:10px}
+  .radio-opt{display:inline-flex;align-items:center;gap:8px;background:#0d0d0f;border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:500;margin:0;color:var(--ink)}
+  .radio-opt input{accent-color:var(--red)}
+  #operadorasField{display:none}
+  .file-drop{display:block;border:1.5px dashed var(--line-gold);border-radius:12px;padding:18px;text-align:center;cursor:pointer;color:var(--muted);font-weight:500;margin:0}
+  .file-drop input{display:none}
+  .file-name{font-size:13px;color:var(--gold-soft);margin-top:6px}
+  .consent{display:flex;gap:12px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:13.5px;margin:6px 0 20px}
+  .consent input{margin-top:4px;accent-color:var(--red)}
+  .hp-field{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .status-msg{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:600;font-size:15px}
+  .status-msg.show{display:block}
+  .status-msg.ok{background:rgba(60,180,110,.14);color:#7ee2a8;border:1px solid rgba(60,180,110,.4)}
+  .status-msg.err{background:rgba(226,33,63,.14);color:#ff8fa1;border:1px solid rgba(226,33,63,.4)}
+  .form-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px}
 
-  /* ---------- PROVA ---------- */
-  .proof{
-    background: var(--red-tint);
-    padding: 40px 0;
-  }
-  .proof-intro{ font-size:14px; color: var(--ink-muted); margin-bottom:24px; }
-  .proof-grid{ display:grid; grid-template-columns: 1fr; gap:20px; }
-  .proof-item b{
-    display:block;
-    font-family:'Archivo', sans-serif;
-    font-weight:800;
-    font-size: 20px;
-    color: var(--red-dark);
-    margin-bottom:4px;
-  }
-  .proof-item span{ font-size:13.5px; color: var(--ink-muted); }
-  @media(min-width:760px){
-    .proof-grid{ grid-template-columns: repeat(4,1fr); }
-  }
+  footer{border-top:1px solid var(--line);padding:46px 0 110px;text-align:center;color:var(--muted);font-size:14px}
+  footer .foot-logo{font-family:'Archivo',sans-serif;font-weight:900;font-size:20px;letter-spacing:.06em;color:var(--ink);margin-bottom:10px}
+  footer p{margin:4px 0}
 
-  /* ---------- SECTIONS GENERIC ---------- */
-  section{ padding: 44px 0; }
-  section h2{ font-size: clamp(26px, 4vw, 34px); }
-  .section-lead{ color: var(--ink-muted); font-size:16px; margin-top:12px; max-width:60ch; }
-
-  .hero-modes{
-    margin-top: 32px;
-    padding-top: 28px;
-    border-top: 1px solid var(--panel-line);
-  }
-  .hero-modes h2{ font-size: clamp(19px, 2.2vw, 22px); margin-bottom: 4px; }
-
-  .hero-points{
-    list-style:none; margin: 18px 0 0; padding:0;
-    display:flex; flex-direction:column; gap:9px;
-    opacity: 0; transform: translateY(12px);
-    animation: hero-rise .6s .24s ease forwards;
-  }
-  .hero-points li{
-    display:flex; align-items:flex-start; gap:9px;
-    font-size:14.5px; font-weight:600; color: var(--ink);
-  }
-  .hero-points li::before{
-    content:"✓"; color: var(--red); font-weight:800; flex:none; line-height:1.4;
-  }
-  .hero-cta-btn{
-    display:inline-flex; margin-top: 22px;
-    opacity: 0; transform: translateY(12px);
-    animation: hero-rise .6s .32s ease forwards;
-  }
-  .top-banner{
-    background: var(--ink); color: #fff;
-    text-align: center; font-size: 13px; font-weight:600;
-    padding: 9px 16px;
-  }
-  .top-banner strong{ color: var(--gold); }
-  @keyframes hero-rise{ to{ opacity:1; transform:none; } }
-
-  .brands-row{
-    margin-top: 26px;
-    background: var(--gold-tint);
-    border: 1px solid rgba(176,141,62,0.22);
-    border-radius: 14px;
-    padding: 14px 18px;
-    display: inline-block;
-  }
-  .brands-label{
-    display:block;
-    font-size: 11.5px; font-weight:700; color: var(--ink-muted);
-    text-transform: uppercase; letter-spacing: 0.1em;
-    margin-bottom: 10px;
-  }
-  .brands-names{ display:flex; align-items:center; flex-wrap:wrap; gap: 14px; }
-  .brand-name{
-    font-family:'Archivo', sans-serif;
-    font-weight: 700; font-size: 16px;
-    color: var(--ink); letter-spacing: 0.01em;
-  }
-  .brand-sep{
-    width: 4px; height: 4px; border-radius: 50%;
-    background: var(--gold);
-    flex: none;
-  }
-
-  /* ---------- MODALIDADES ---------- */
-  .modes{ margin-top:20px; display:grid; grid-template-columns: repeat(3,1fr); gap:8px; }
-
-  .mode-card{
-    background: var(--panel);
-    border: 1px solid var(--panel-line);
-    border-radius: var(--radius);
-    padding: 12px 10px 14px;
-    box-shadow: 0 2px 10px rgba(20,19,17,0.04);
-    transition: transform .15s ease, box-shadow .15s ease;
-  }
-  .mode-card.pre-reveal{ opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease, box-shadow .15s ease; }
-  .mode-card.revealed{ opacity:1; transform: translateY(0); }
-  .mode-card:hover{ transform: translateY(-3px); box-shadow: 0 12px 24px rgba(20,19,17,0.08); transition: transform .15s ease, box-shadow .15s ease; }
-  .mode-tag{
-    display:inline-block;
-    font-size:11px; font-weight:700;
-    color: var(--gold-dark);
-    background: var(--gold-tint);
-    padding:4px 9px; border-radius:20px;
-    margin-bottom:10px;
-  }
-  .mode-card.freelancer .mode-tag{ color: var(--ink); background: rgba(20,19,17,0.08); }
-  .mode-card h3{ font-size:16px; margin-bottom:6px; }
-  .mode-card p{ color: var(--ink-muted); font-size:12.5px; line-height:1.45; margin:0; }
-
-  /* ---------- OFERTA / PERFIL ---------- */
-  .cols{ margin-top: 40px; display:grid; grid-template-columns:1fr; gap:36px; }
-  @media(min-width:800px){ .cols{ grid-template-columns: 1fr 1fr; } }
-  .col h3{ font-family:'Archivo', sans-serif; font-weight:800; font-size:19px; margin-bottom:18px; }
-  .col ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
-  .col li{ display:flex; gap:12px; align-items:flex-start; color: var(--ink-muted); font-size:15px; }
-  .col li svg{ flex:none; margin-top:3px; color: var(--red); }
-
-  .punchline{
-    margin-top:44px;
-    border-top:1px solid var(--panel-line);
-    padding-top: 28px;
-    font-family:'Archivo', sans-serif;
-    font-weight:800;
-    font-size: clamp(19px,2.6vw,24px);
-    max-width: 46ch;
-  }
-
-  /* ---------- NOTA TELETRABALHO ---------- */
-  .remote-note{
-    margin-top: 20px;
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:14.5px; font-weight:600; color: var(--gold-dark);
-    background: var(--gold-tint);
-    padding: 10px 18px; border-radius: 999px;
-  }
-
-  /* ---------- MANIFESTO ---------- */
-  .manifesto{ background: var(--ink); padding: 56px 0; border-top: 2px solid var(--gold); }
-  .manifesto-text{
-    font-family:'Archivo', sans-serif;
-    font-weight:900;
-    color:#fff;
-    font-size: clamp(26px, 5vw, 42px);
-    line-height:1.28;
-    text-align:center;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  /* ---------- COMBO: modalidades + FAQ + candidatura lado a lado ---------- */
-  .combo{ background: var(--bg-alt); border-top:1px solid var(--panel-line); padding: 40px 0; }
-  .combo-grid{ display:grid; grid-template-columns: 1fr; gap: 40px; }
-  #candidatura{ order: 1; }
-  #faq{ order: 2; }
-  @media(min-width: 860px){
-    .combo-grid{ grid-template-columns: 1fr 1.15fr; gap: 48px; align-items:start; }
-  }
-  .combo-col h2{ font-size: clamp(19px, 2.2vw, 23px); margin-bottom: 4px; }
-
-  /* ---------- FAQ ---------- */
-  .faq{ background: var(--bg-alt); border-top:1px solid var(--panel-line); border-bottom:1px solid var(--panel-line); }
-  .faq-list{ margin-top: 20px; max-width: 760px; }
-  .faq-item{
-    border-bottom: 1px solid var(--panel-line);
-  }
-  .faq-item.pre-reveal{ opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
-  .faq-item.revealed{ opacity:1; transform: translateY(0); }
-  .faq-item summary{
-    list-style:none;
-    cursor:pointer;
-    padding: 16px 0;
-    display:flex; align-items:center; justify-content:space-between; gap:16px;
-    font-weight: 600; font-size: 16px;
-  }
-  .faq-item summary::-webkit-details-marker{ display:none; }
-  .faq-item .plus{
-    flex:none; width:26px; height:26px; border-radius:50%;
-    background: var(--red-tint); color: var(--red-dark);
-    display:flex; align-items:center; justify-content:center;
-    font-size:16px; font-weight:700;
-    transition: transform .2s ease;
-  }
-  .faq-item[open] .plus{ transform: rotate(45deg); }
-  .faq-item p{ margin:0 0 22px; color: var(--ink-muted); font-size:15px; max-width:65ch; }
-
-  /* ---------- FORM ---------- */
-  .apply{ background: var(--bg-alt); border-top:1px solid var(--panel-line); }
-  .form-card{
-    margin-top:20px;
-    background: var(--gold-tint);
-    border:1px solid rgba(176,141,62,0.25);
-    border-radius: 18px;
-    padding: 26px;
-    max-width: 640px;
-    position:relative;
-    box-shadow: 0 8px 30px rgba(176,141,62,0.12);
-  }
-  .form-card::before{
-    content:"";
-    position:absolute; top:-1px; left:24px; right:24px; height:3px;
-    background: var(--gold);
-    border-radius: 0 0 3px 3px;
-  }
-  .field{ margin-bottom:16px; }
-  .field-row{
-    display:grid; grid-template-columns: 1fr 1fr; gap:12px;
-    margin-bottom:16px;
-  }
-  .field-row .field, .field-row fieldset{ margin-bottom:0; }
-  .field-row-3{ grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  .field-row + .field-row{
-    border-top: 1px solid var(--panel-line);
-    padding-top: 18px;
-  }
-  @media(max-width:420px){
-    .field-row:not(.field-row-3){ grid-template-columns: 1fr; gap:16px; }
-  }
-  .field label{ display:block; font-size:14px; font-weight:600; color: var(--ink); margin-bottom:8px; }
-  .field .hint{ font-weight:400; color:var(--ink-muted); }
-  .field input[type=text],
-  .field input[type=number],
-  .field select,
-  .field textarea{
-    width:100%;
-    background: #FFFFFF;
-    border: 1px solid rgba(176,141,62,0.3);
-    color: var(--ink);
-    font-family:'IBM Plex Sans', sans-serif;
-    font-size:15px;
-    padding: 12px 14px;
-    border-radius: 10px;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus{
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(176,141,62,0.12);
-  }
-  .field textarea{ min-height:90px; resize:vertical; }
-  .radio-row{ display:flex; gap:16px; margin-top:6px; flex-wrap:wrap; }
-  .radio-opt{ display:flex; align-items:center; gap:8px; font-size:15px; color:var(--ink); cursor:pointer; }
-  .radio-opt input{ accent-color: var(--gold); width:17px; height:17px; }
-  fieldset{ border:none; padding:0; margin:0 0 20px; }
-  fieldset legend{ font-size:14px; font-weight:600; color: var(--ink); margin-bottom:8px; padding:0; }
-
-  .file-drop{
-    border: 1.5px dashed rgba(176,141,62,0.35);
-    border-radius: 10px;
-    padding: 18px;
-    text-align:center;
-    font-size:14px; color: var(--ink-muted);
-    cursor:pointer;
-    background: #FFFFFF;
-  }
-  .file-drop:hover{ border-color: var(--red); }
-  .file-drop input{ display:none; }
-  .file-name{ margin-top:8px; font-size:13px; color: var(--red-dark); }
-  .word-count{ margin-top:6px; font-size:12.5px; color: var(--ink-muted); }
-  .word-count.ok{ color:#1f7a3d; }
-
-  #condTextarea{ display:none; }
-
-  .consent{
-    display:flex; gap:10px; align-items:flex-start;
-    font-size:13.5px; color: var(--ink-muted); margin-bottom:24px;
-  }
-  .consent input{ margin-top:3px; accent-color: var(--gold); width:16px; height:16px; flex:none; }
-
-  /* honeypot - campo invisível para travar bots simples */
-  #operadorasField{ display:none; }
-
-  .hp-field{
-    position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;
-  }
-
-  .submit-row{ margin-top:8px; }
-  .status-msg{
-    margin-top:14px; font-size:14px; padding:12px 14px; border-radius: 10px;
-    display:none;
-  }
-  .status-msg.show{ display:block; }
-  .status-msg.ok{ background: rgba(46,160,84,0.10); color:#1f7a3d; border:1px solid rgba(46,160,84,0.25); }
-  .status-msg.err{ background: rgba(226,33,63,0.08); color: var(--red-dark); border:1px solid rgba(226,33,63,0.25); }
-  .status-msg.warn{ background: rgba(200,140,20,0.10); color:#9a6a10; border:1px solid rgba(200,140,20,0.25); }
-
-  /* ---------- FOOTER ---------- */
-  footer{ padding: 40px 0; }
-  .foot-inner{ display:flex; flex-direction:column; gap:6px; }
-  .foot-logo{ font-family:'Archivo', sans-serif; font-weight:900; font-size:18px; color: var(--ink); }
-  footer p{ font-size:13.5px; color: var(--ink-muted); margin:0; }
+  /* CTA fixa (telemóvel) */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,11,12,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;transform:translateY(110%);transition:transform .3s}
+  .sticky-cta.show{transform:none}
+  .sticky-cta .btn{width:100%;max-width:520px}
+  @media(min-width:900px){.sticky-cta{display:none}footer{padding-bottom:46px}}
 </style>
 </head>
 <body>
 
-<div class="top-banner">🗓️ Próxima formação começa a <strong>1 de outubro</strong> — candidata-te até lá</div>
+<div class="top-banner">Próxima formação a <b>11 de janeiro de 2027</b> · vagas limitadas · candidata-te já</div>
 
 <header class="nav">
   <div class="nav-inner">
-    <div class="logo-block">
-      <div class="logo-row">
-        <svg width="34" height="34" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M22 3 L38 9 V20 C38 30 31 37.5 22 41 C13 37.5 6 30 6 20 V9 Z" stroke="#1A1917" stroke-width="1.8" fill="#F7F1E3"/>
-          <path d="M23.5 12 L16.5 22 H20.5 L19 31 L26 21 H22.5 L23.5 12 Z" fill="#E2213F"/>
-          <path d="M26.5 17 A5 5 0 0 1 30.5 21.5" stroke="#B08D3E" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <path d="M24.8 13.2 A10.5 10.5 0 0 1 34.5 22" stroke="#B08D3E" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0.8"/>
-        </svg>
-        <div class="logo">SUPREME<span>®</span></div>
-      </div>
-      <span class="nav-sub">Vale das Flores · Coimbra</span>
+    <div class="logo-row">
+      <svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <path d="M22 3 L38 9 V20 C38 30 31 37.5 22 41 C13 37.5 6 30 6 20 V9 Z" stroke="#D4AF5F" stroke-width="1.8" fill="#1a1a1d"/>
+        <path d="M23.5 12 L16.5 22 H20.5 L19 31 L26 21 H22.5 L23.5 12 Z" fill="#E2213F"/>
+        <path d="M26.5 17 A5 5 0 0 1 30.5 21.5" stroke="#D4AF5F" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M24.8 13.2 A10.5 10.5 0 0 1 34.5 22" stroke="#D4AF5F" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".8"/>
+      </svg>
+      <div class="logo">SUPREME<span>®</span></div>
     </div>
+    <nav class="nav-links">
+      <a href="#porque">Porquê nós</a>
+      <a href="#remuneracao">Remuneração</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
     <a href="#candidatura" class="btn btn-primary btn-small">Candidatar-me →</a>
   </div>
 </header>
 
 <main>
 
-  <!-- HERO -->
-  <section class="hero" id="inicio">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="brands-row">
-          <span class="brands-label">Representa marcas de referência</span>
-          <div class="brands-names">
-            <span class="brand-name">Vodafone</span>
-            <span class="brand-sep"></span>
-            <span class="brand-name">Repsol</span>
-            <span class="brand-sep"></span>
-            <span class="brand-name">Prosegur</span>
-          </div>
-        </div>
-
-        <h1>Há dois tipos de pessoas. Este anúncio é só para um deles.</h1>
-        <p class="two-types-note">Uns acham que estabilidade é fazer o mínimo e receber sempre o mesmo. Outros preferem ser tão bons que qualquer empresa os quer ter — este anúncio é para os segundos.</p>
-        <p class="lead">Sem guiões. Sem robôs. Trabalho presencial no nosso escritório em Coimbra. Podes escolher o teu horário, só tens de fazer 7h/dia entre as 10h00 e as 21h00 — tu escolhes. Os leads são nossos, grátis para ti. Bolsa de formação, contrato de trabalho e comissões desde o início.</p>
-
-        <ul class="hero-points">
-          <li>Horário flexível — escolhes entre as 10h00 e as 21h00</li>
-          <li>Leads grátis — nós investimos, tu convertes</li>
-          <li>Bolsa de formação + contrato de trabalho + comissões</li>
-          <li>Trabalho presencial em Vale das Flores, Coimbra</li>
-        </ul>
-
-        <a href="#candidatura" class="btn btn-primary hero-cta-btn">Candidatar-me agora →</a>
-
-        <div id="modalidades" class="hero-modes">
-          <h2>Ofertas disponíveis</h2>
-          <div class="modes">
-            <div class="mode-card">
-              <span class="mode-tag">20h / semana</span>
-              <h3>Part-time</h3>
-            </div>
-            <div class="mode-card">
-              <span class="mode-tag">35h / semana</span>
-              <h3>Full-time</h3>
-            </div>
-            <div class="mode-card freelancer">
-              <span class="mode-tag">Só com experiência em telecomunicações</span>
-              <h3>Freelancer</h3>
-            </div>
-          </div>
-          <p class="remote-note">📍 Não vives em Coimbra? Também recrutamos em regime de teletrabalho.</p>
-        </div>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brands"><span class="n">VODAFONE</span><i></i><span class="n">REPSOL</span><i></i><span class="n">PROSEGUR</span></div>
+      <h1>Uma carteira.<br><em>Três marcas de topo.</em><br>O teu horário.</h1>
+      <p class="lead">Gere clientes <b>Vodafone, Repsol e Prosegur Alarmes</b> numa estrutura que <b>duplicou resultados nos últimos 12 meses</b>. 35h semanais, horário à tua escolha entre as 09:00 e as 21:00, leads qualificadas e as comissões mais competitivas de telecomunicações em Coimbra.</p>
+      <div class="hero-cta">
+        <a href="#candidatura" class="btn btn-primary">Candidatar-me agora →</a>
+        <a href="#remuneracao" class="btn btn-ghost">Ver remuneração</a>
       </div>
-
-      <div class="video-frame">
-        <div class="video-card">
-          <video id="teamVideo" playsinline preload="none" poster="poster.jpg" controls muted loop>
-            <source src="video.mp4" type="video/mp4">
-          </video>
-        </div>
-        <p class="video-caption" id="videoCaption">Este é o escritório da Supreme, em Coimbra.</p>
+      <div class="countdown" id="countdown" aria-live="off">
+        <div class="cd-label">A formação começa em</div>
+        <div class="cd-box"><b id="cdD">--</b><span>dias</span></div>
+        <div class="cd-box"><b id="cdH">--</b><span>horas</span></div>
+        <div class="cd-box"><b id="cdM">--</b><span>min</span></div>
       </div>
     </div>
-  </section>
 
-  <!-- MANIFESTO -->
-  <section class="manifesto">
-    <div class="wrap">
-      <p class="manifesto-text">Na nossa equipa não procuramos desculpas...<br>Encontramos soluções!</p>
-    </div>
-  </section>
-
-  <!-- FAQ / CANDIDATURA lado a lado -->
-  <section class="combo">
-    <div class="wrap combo-grid">
-
-      <div class="combo-col" id="faq">
-        <h2>Perguntas frequentes</h2>
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>Preciso de ter experiência para me candidatar? <span class="plus">+</span></summary>
-            <p>Só na modalidade freelancer, reservada a quem já trabalhou em telecomunicações ou energia. Nas restantes, a experiência não é obrigatória — atitude e vontade de aprender pesam mais do que o currículo.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Vivo fora de Coimbra — posso candidatar-me? <span class="plus">+</span></summary>
-            <p>Sim. Além do modelo presencial no nosso escritório em Vale das Flores, recrutamos também em regime de teletrabalho para quem vive fora da cidade.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Como funciona o apoio da equipa no dia a dia? <span class="plus">+</span></summary>
-            <p>Tens uma rede de back office disponível 7 dias por semana — nunca estás sozinho a resolver uma dúvida ou a acompanhar um cliente.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Posso escolher o meu horário de trabalho? <span class="plus">+</span></summary>
-            <p>Sim. Depois da formação, organizas o teu horário livremente, desde que esteja compreendido entre as 10h00 e as 21h00.</p>
-          </details>
-        </div>
+    <div class="video-frame">
+      <div class="video-card">
+        <video id="teamVideo" playsinline preload="none" poster="poster.jpg" controls muted loop>
+          <source src="video.mp4" type="video/mp4">
+        </video>
       </div>
+      <p class="video-caption" id="videoCaption">Este é o escritório da Supreme, em Coimbra.</p>
+    </div>
+  </div>
+</section>
 
-      <div class="combo-col" id="candidatura">
-        <h2>Candidata-te já</h2>
-        <p class="section-lead" style="margin-bottom:16px;">A nossa equipa entra em contacto contigo em breve.</p>
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>×2</b><span>resultados nos últimos 12 meses</span></div>
+    <div class="stat"><b>3</b><span>marcas de topo numa só carteira</span></div>
+    <div class="stat"><b>35h</b><span>semanais, horário flexível</span></div>
+    <div class="stat"><b>11 jan</b><span>arranque da próxima formação</span></div>
+  </div>
+</div>
 
-        <form class="form-card" id="applyForm" novalidate>
+<!-- PORQUE -->
+<section id="porque">
+  <div class="wrap">
+    <div class="eyebrow">Porquê a Supreme</div>
+    <h2>Não é um emprego igual aos outros.</h2>
+    <p class="sec-lead">Uma estrutura feita para quem quer crescer depressa, com as ferramentas, os clientes e o apoio certos.</p>
 
-          <!-- honeypot anti-spam: campo invisível, os humanos nunca o preenchem -->
-          <div class="hp-field" aria-hidden="true">
-            <label for="empresa_hp">Não preencher</label>
-            <input type="text" id="empresa_hp" name="empresa_hp" tabindex="-1" autocomplete="off">
-          </div>
+    <div class="why-grid">
+      <div class="why-card hl">
+        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>O horário é teu</h3>
+        <p>35h por semana, à tua escolha entre as 09:00 e as 21:00: de segunda a sexta ou ao fim de semana. No 1.º mês, durante a formação, o horário é fixo.</p>
+      </div>
+      <div class="why-card hl">
+        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>As melhores comissões</h3>
+        <p>As comissões mais competitivas de telecomunicações em Coimbra, com prémios de qualidade e desempenho por cima.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.3L12 16.6 6.4 19.5l1.1-6.3L3 8.9 9 8z"/></svg></div>
+        <h3>3 marcas, 1 carteira</h3>
+        <p>Vodafone, Repsol e Prosegur Alarmes. Acompanhas cada cliente em telecomunicações, energia e segurança, e cada contacto rende mais.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+        <h3>Clientes qualificados</h3>
+        <p>Trabalhas com uma base de dados de clientes interessados, que já pediram informação. Não começas do zero: falas com quem quer ouvir a proposta.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+        <h3>Formação de topo</h3>
+        <p>Aprendes com as maiores referências nacionais, com treino prático e ferramentas inteligentes de apoio, antes de falares com clientes.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+        <h3>Equipa e apoio</h3>
+        <p>Escritório em Coimbra e back office disponível 7 dias por semana. Nunca estás sozinho com uma dúvida ou um cliente.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-          <div class="field-row">
-            <div class="field">
-              <label for="nome">Nome</label>
-              <input type="text" id="nome" name="nome" required autocomplete="given-name">
-            </div>
+<!-- REMUNERAÇÃO -->
+<section class="pay" id="remuneracao">
+  <div class="wrap pay-grid">
+    <div>
+      <div class="eyebrow">Remuneração</div>
+      <h2>Ganhas desde o primeiro dia.</h2>
+      <p class="sec-lead">Contrato de trabalho e bolsa de formação desde o início. Depois, o teu resultado define o teu ganho.</p>
+      <p class="pay-range">Faixa de remuneração: <b>920 € a 2 580 € por mês</b></p>
+    </div>
+    <div class="pay-list">
+      <div class="pay-item"><div class="num">01</div><div><b>Bolsa de formação</b><span>Durante a formação, a partir de 11 de janeiro</span></div></div>
+      <div class="pay-item"><div class="num">02</div><div><b>Contrato de trabalho</b><span>Estabilidade e direitos desde o início</span></div></div>
+      <div class="pay-item"><div class="num">03</div><div><b>Comissões</b><span>As mais competitivas de telecomunicações em Coimbra</span></div></div>
+      <div class="pay-item"><div class="num">04</div><div><b>Prémios de qualidade e desempenho</b><span>Quem se esforça e entrega, ganha mais</span></div></div>
+    </div>
+  </div>
+</section>
 
-            <div class="field">
-              <label for="contacto">Contacto (telemóvel)</label>
-              <input type="tel" id="contacto" name="contacto" required autocomplete="tel" placeholder="9XX XXX XXX">
-            </div>
-          </div>
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="wrap">
+    <div class="eyebrow">Como funciona</div>
+    <h2>Da candidatura à tua carteira.</h2>
+    <div class="steps">
+      <div class="step"><h3>Candidatas-te</h3><p>Preenches o formulário em 2 minutos. Podes anexar o CV, mas não é obrigatório.</p></div>
+      <div class="step"><h3>Falamos contigo</h3><p>Entramos em contacto para te conhecermos e explicarmos tudo com detalhe.</p></div>
+      <div class="step on"><h3>Formação a 11 de janeiro</h3><p>No 1.º mês, com horário fixo e bolsa de formação, preparas-te com as maiores referências nacionais.</p></div>
+      <div class="step"><h3>Escolhes o teu horário</h3><p>Depois da formação, 35h semanais entre as 09:00 e as 21:00, de segunda a sexta ou ao fim de semana.</p></div>
+    </div>
+  </div>
+</section>
 
-          <div class="field-row field-row-3">
-            <div class="field">
-              <label for="cidade">Cidade onde vives</label>
-              <input type="text" id="cidade" name="cidade" autocomplete="address-level2">
-            </div>
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="wrap">
+    <p>Na nossa equipa não procuramos desculpas…<br><em>Encontramos soluções!</em></p>
+    <small>Procuramos compromisso e exigência. Aqui os resultados medem-se, e quem se esforça cresce depressa.</small>
+  </div>
+</section>
 
-            <div class="field">
-              <label for="modalidade">Modalidade pretendida</label>
-              <select id="modalidade" name="modalidade">
-                <option value="" selected>Escolhe uma opção</option>
-                <option value="part-time">Part-time (20h/semana)</option>
-                <option value="full-time">Full-time (35h/semana)</option>
-                <option value="freelancer">Freelancer (com experiência em telecom/energia)</option>
-              </select>
-            </div>
+<!-- FAQ + CANDIDATURA -->
+<section>
+  <div class="wrap combo-grid">
 
-            <fieldset>
-              <legend>Experiência em telecom?</legend>
-              <div class="radio-row">
-                <label class="radio-opt"><input type="radio" name="experiencia" value="sim"> Sim</label>
-                <label class="radio-opt"><input type="radio" name="experiencia" value="nao"> Não</label>
-              </div>
-            </fieldset>
-          </div>
+    <div id="faq">
+      <div class="eyebrow">Perguntas frequentes</div>
+      <h2 style="font-size:clamp(28px,4vw,42px)">Tudo o que queres saber.</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Preciso de experiência para me candidatar? <span class="plus">+</span></summary>
+          <p>Não. A experiência em telecomunicações, energia ou atendimento comercial é uma vantagem, mas atitude, compromisso e vontade de aprender pesam mais do que o currículo.</p></details>
+        <details class="faq-item"><summary>Quantas horas trabalho e posso escolher o horário? <span class="plus">+</span></summary>
+          <p>São 35 horas semanais, em full-time. Depois da formação, escolhes o teu horário entre as 09:00 e as 21:00, de segunda a sexta ou ao fim de semana. No 1.º mês, durante a formação, o horário é fixo.</p></details>
+        <details class="faq-item"><summary>Quando começa a formação? <span class="plus">+</span></summary>
+          <p>A 11 de janeiro de 2027, no nosso escritório em Coimbra. As vagas são limitadas.</p></details>
+        <details class="faq-item"><summary>Como sou pago? <span class="plus">+</span></summary>
+          <p>Tens contrato de trabalho e bolsa de formação desde o início, mais comissões e prémios de qualidade e desempenho.</p></details>
+        <details class="faq-item"><summary>Como funciona o apoio da equipa no dia a dia? <span class="plus">+</span></summary>
+          <p>Tens uma rede de back office disponível 7 dias por semana, por isso nunca estás sozinho a resolver uma dúvida ou a acompanhar um cliente.</p></details>
+      </div>
+    </div>
 
-          <fieldset id="operadorasField">
-            <legend>Em que operadora(s)? <span class="hint">(opcional, podes escolher mais do que uma)</span></legend>
-            <div class="radio-row">
-              <label class="radio-opt"><input type="checkbox" name="operadora" value="Vodafone"> Vodafone</label>
-              <label class="radio-opt"><input type="checkbox" name="operadora" value="MEO"> MEO</label>
-              <label class="radio-opt"><input type="checkbox" name="operadora" value="NOS"> NOS</label>
-              <label class="radio-opt"><input type="checkbox" name="operadora" value="Outra"> Outra</label>
-            </div>
-          </fieldset>
+    <div id="candidatura">
+      <div class="eyebrow">Candidatura</div>
+      <h2 style="font-size:clamp(28px,4vw,42px)">Candidata-te já.</h2>
+      <p class="sec-lead" style="margin-top:12px">Entramos em contacto contigo em breve.</p>
 
+      <form class="form-card" id="applyForm" novalidate>
+        <div class="hp-field" aria-hidden="true">
+          <label for="empresa_hp">Não preencher</label>
+          <input type="text" id="empresa_hp" name="empresa_hp" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="modalidade" value="full-time">
+
+        <div class="field-row">
           <div class="field">
-            <label for="motivacao">Informações adicionais <span class="hint">(opcional)</span></label>
-            <textarea id="motivacao" name="motivacao" placeholder="Escreve aqui o que quiseres acrescentar"></textarea>
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" required autocomplete="name">
           </div>
-
           <div class="field">
-            <label for="anexo">Anexa o teu CV <span class="hint">(opcional — PDF ou Word)</span></label>
-            <label class="file-drop" for="anexo">
-              <span id="fileLabel">Toca para escolher o ficheiro</span>
-              <input type="file" id="anexo" name="anexo" accept=".pdf,.doc,.docx">
-            </label>
-            <div class="file-name" id="fileName"></div>
+            <label for="contacto">Contacto (telemóvel)</label>
+            <input type="tel" id="contacto" name="contacto" required autocomplete="tel" placeholder="9XX XXX XXX">
           </div>
+        </div>
 
-          <label class="consent">
-            <input type="checkbox" id="consentimento" name="consentimento" required>
-            <span>Autorizo o contacto para efeitos de recrutamento e o tratamento dos meus dados pessoais para este fim.</span>
+        <div class="field">
+          <label for="cidade">Cidade onde vives</label>
+          <input type="text" id="cidade" name="cidade" autocomplete="address-level2">
+        </div>
+
+        <fieldset>
+          <legend>Tens experiência em telecomunicações ou energia?</legend>
+          <div class="radio-row">
+            <label class="radio-opt"><input type="radio" name="experiencia" value="sim"> Sim</label>
+            <label class="radio-opt"><input type="radio" name="experiencia" value="nao"> Não</label>
+          </div>
+        </fieldset>
+
+        <fieldset id="operadorasField">
+          <legend>Em que operadora(s)? <span class="hint">(podes escolher mais do que uma)</span></legend>
+          <div class="radio-row">
+            <label class="radio-opt"><input type="checkbox" name="operadora" value="Vodafone"> Vodafone</label>
+            <label class="radio-opt"><input type="checkbox" name="operadora" value="MEO"> MEO</label>
+            <label class="radio-opt"><input type="checkbox" name="operadora" value="NOS"> NOS</label>
+            <label class="radio-opt"><input type="checkbox" name="operadora" value="Outra"> Outra</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="motivacao">Informações adicionais <span class="hint">(opcional)</span></label>
+          <textarea id="motivacao" name="motivacao" placeholder="Escreve aqui o que quiseres acrescentar"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="anexo">Anexa o teu CV <span class="hint">(opcional · PDF ou Word)</span></label>
+          <label class="file-drop" for="anexo">
+            <span id="fileLabel">Toca para escolher o ficheiro</span>
+            <input type="file" id="anexo" name="anexo" accept=".pdf,.doc,.docx">
           </label>
+          <div class="file-name" id="fileName"></div>
+        </div>
 
-          <div class="submit-row">
-            <button type="submit" class="btn btn-gold" id="submitBtn" style="width:100%; justify-content:center;">Enviar candidatura →</button>
-          </div>
+        <label class="consent">
+          <input type="checkbox" id="consentimento" name="consentimento" required>
+          <span>Autorizo o contacto para efeitos de recrutamento e o tratamento dos meus dados pessoais para este fim.</span>
+        </label>
 
-          <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
-        </form>
-      </div>
-
+        <button type="submit" class="btn btn-gold" id="submitBtn" style="width:100%">Enviar candidatura →</button>
+        <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+        <p class="form-note">Full-time · 35h semanais · Coimbra · Formação a 11 de janeiro de 2027</p>
+      </form>
     </div>
-  </section>
+
+  </div>
+</section>
 
 </main>
 
 <footer>
-  <div class="wrap foot-inner">
-    <div class="foot-logo">SUPREME SALES EXPERTS<span style="color:var(--gold); font-size:12px; vertical-align:super;">®</span></div>
+  <div class="wrap">
+    <div class="foot-logo">SUPREME SALES EXPERTS<span style="color:var(--gold);font-size:12px;vertical-align:super">®</span></div>
     <p>Escritório · Vale das Flores, Coimbra</p>
-    <p>Parceiro oficial Vodafone · Repsol · Prosegur</p>
+    <p>Vodafone · Repsol · Prosegur</p>
     <p>© 2026 Supreme. Todos os direitos reservados.</p>
   </div>
 </footer>
 
+<div class="sticky-cta" id="stickyCta"><a href="#candidatura" class="btn btn-primary">Candidatar-me →</a></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
-  // ---- Ligação ao Supabase (usada em toda a página) ----
+  // ---- Ligação ao Supabase ----
   const SUPABASE_URL = "https://vtnfdpreiiywghjgprck.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable__horhC4M1Z_c3bIa8fL_-A_Iv_rP81c";
 
-  // id único desta visita: liga o registo de entrada/saída ao rascunho
-  // e à candidatura, se a pessoa chegar a preencher algo.
   const draftId = (window.crypto && crypto.randomUUID)
     ? crypto.randomUUID()
     : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
-  // ---- Regista a entrada na página (fiável: insert simples) ----
+  // Regista a entrada
   (async () => {
     try {
       const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       await sb.from('eventos_visita').insert({
-        visit_id: draftId,
-        evento: 'entrada',
-        referrer: document.referrer || null,
-        user_agent: navigator.userAgent
+        visit_id: draftId, evento: 'entrada',
+        referrer: document.referrer || null, user_agent: navigator.userAgent
       });
-    } catch (err) {
-      console.warn('Registo de entrada falhou:', err);
-    }
+    } catch (err) { console.warn('Registo de entrada falhou:', err); }
   })();
 
-  // ---- Regista a saída da página (melhor esforço: sendBeacon) ----
+  // Regista a saída
   function registarSaida() {
     try {
       const url = `${SUPABASE_URL}/rest/v1/eventos_visita?apikey=${SUPABASE_ANON_KEY}`;
       const corpo = JSON.stringify({ visit_id: draftId, evento: 'saida' });
       navigator.sendBeacon(url, new Blob([corpo], { type: 'application/json' }));
-    } catch (err) {
-      // sem problema se falhar — já temos o registo de entrada
-    }
+    } catch (err) {}
   }
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') registarSaida();
-  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') registarSaida(); });
   window.addEventListener('pagehide', registarSaida);
 
-  // ---- Pré-selecionar modalidade a partir do link do anúncio ----
-  const video = document.getElementById('teamVideo');
-
-  // ---- Revelar cartões e FAQ suavemente ao entrarem no ecrã ----
-  // (por segurança: só escondemos os elementos DEPOIS de confirmarmos que
-  // o efeito vai mesmo correr — nunca ficam invisíveis por defeito)
-  const elementosParaRevelar = document.querySelectorAll('.mode-card, .faq-item');
-  if ('IntersectionObserver' in window) {
-    elementosParaRevelar.forEach((el) => el.classList.add('pre-reveal'));
-    const observadorScroll = new IntersectionObserver((entradas) => {
-      entradas.forEach((entrada, i) => {
-        if (entrada.isIntersecting) {
-          setTimeout(() => entrada.target.classList.add('revealed'), i * 80);
-          observadorScroll.unobserve(entrada.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    elementosParaRevelar.forEach((el) => observadorScroll.observe(el));
-
-    // rede de segurança extra: se por algum motivo o observer não revelar
-    // tudo (ex: elemento já fora do ecrã, capturas estáticas, etc.),
-    // força tudo a aparecer ao fim de 2.5s.
-    setTimeout(() => {
-      elementosParaRevelar.forEach((el) => el.classList.add('revealed'));
-    }, 2500);
+  // Contagem decrescente até 11/01/2027 às 09:00
+  const alvo = new Date('2027-01-11T09:00:00').getTime();
+  function tick() {
+    let d = Math.max(0, alvo - Date.now());
+    const dias = Math.floor(d / 86400000); d -= dias * 86400000;
+    const h = Math.floor(d / 3600000); d -= h * 3600000;
+    const m = Math.floor(d / 60000);
+    document.getElementById('cdD').textContent = dias;
+    document.getElementById('cdH').textContent = String(h).padStart(2, '0');
+    document.getElementById('cdM').textContent = String(m).padStart(2, '0');
   }
+  tick(); setInterval(tick, 30000);
 
+  // CTA fixa no telemóvel (aparece depois do início)
+  const sticky = document.getElementById('stickyCta');
+  const formEl = document.getElementById('candidatura');
+  function atualizarSticky() {
+    const rect = formEl.getBoundingClientRect();
+    const noForm = rect.top < window.innerHeight * 0.8 && rect.bottom > 0;
+    sticky.classList.toggle('show', window.scrollY > 500 && !noForm);
+  }
+  window.addEventListener('scroll', atualizarSticky, { passive: true });
+  atualizarSticky();
 
-
+  // Legendas do vídeo
+  const video = document.getElementById('teamVideo');
   const videoCaption = document.getElementById('videoCaption');
   const legendas = [
     { t: 0, texto: 'Este é o escritório da Supreme, em Coimbra.' },
@@ -853,218 +516,114 @@
     { t: 83, texto: 'Ficaste com alguma cadeira favorita?' }
   ];
   let legendaAtual = -1;
-
   video.addEventListener('timeupdate', () => {
     const t = video.currentTime;
     let idx = 0;
-    for (let i = 0; i < legendas.length; i++) {
-      if (t >= legendas[i].t) idx = i;
-    }
+    for (let i = 0; i < legendas.length; i++) if (t >= legendas[i].t) idx = i;
     if (idx !== legendaAtual) {
       legendaAtual = idx;
       videoCaption.style.opacity = '0';
-      setTimeout(() => {
-        videoCaption.textContent = legendas[idx].texto;
-        videoCaption.style.opacity = '1';
-      }, 200);
+      setTimeout(() => { videoCaption.textContent = legendas[idx].texto; videoCaption.style.opacity = '1'; }, 200);
     }
   });
 
-
-  // Ex: pagina.html?modalidade=full-time
-  const params = new URLSearchParams(window.location.search);
-  const modalidadeParam = params.get('modalidade');
-  if (modalidadeParam) {
-    const select = document.getElementById('modalidade');
-    const match = [...select.options].find(o => o.value === modalidadeParam);
-    if (match) select.value = modalidadeParam;
-  }
-
-  // ---- Mostrar as operadoras só se houver experiência em telecomunicações ----
+  // Operadoras só se houver experiência
   const operadorasField = document.getElementById('operadorasField');
   document.querySelectorAll('input[name="experiencia"]').forEach((radio) => {
-    radio.addEventListener('change', (e) => {
-      operadorasField.style.display = (e.target.value === 'sim') ? 'block' : 'none';
-    });
+    radio.addEventListener('change', (e) => { operadorasField.style.display = (e.target.value === 'sim') ? 'block' : 'none'; });
   });
 
-  // ---- Nome do ficheiro anexado ----
+  // Ficheiro anexado
   const anexo = document.getElementById('anexo');
   const fileLabel = document.getElementById('fileLabel');
   const fileName = document.getElementById('fileName');
   anexo.addEventListener('change', () => {
-    if (anexo.files.length) {
-      fileLabel.textContent = 'Ficheiro selecionado';
-      fileName.textContent = anexo.files[0].name;
-    } else {
-      fileLabel.textContent = 'Toca para escolher o ficheiro';
-      fileName.textContent = '';
-    }
+    if (anexo.files.length) { fileLabel.textContent = 'Ficheiro selecionado'; fileName.textContent = anexo.files[0].name; }
+    else { fileLabel.textContent = 'Toca para escolher o ficheiro'; fileName.textContent = ''; }
   });
 
-  // ---- Submissão do formulário (Supabase) ----
+  // Formulário
   const form = document.getElementById('applyForm');
   const statusMsg = document.getElementById('statusMsg');
   const submitBtn = document.getElementById('submitBtn');
-
-  function showStatus(type, text) {
-    statusMsg.className = 'status-msg show ' + type;
-    statusMsg.textContent = text;
-  }
-
+  function showStatus(type, text) { statusMsg.className = 'status-msg show ' + type; statusMsg.textContent = text; }
   function lerOperadoras() {
-    return [...document.querySelectorAll('input[name="operadora"]:checked')]
-      .map((el) => el.value)
-      .join(', ');
+    return [...document.querySelectorAll('input[name="operadora"]:checked')].map((el) => el.value).join(', ');
   }
 
-  // ---- Autosave: grava o que já foi preenchido, mesmo sem submeter ----
-  let autosaveTimer = null;
-  let rascunhoCriado = false;
-  function agendarAutosave() {
-    clearTimeout(autosaveTimer);
-    autosaveTimer = setTimeout(guardarRascunho, 600);
-  }
-
+  // Autosave do rascunho
+  let autosaveTimer = null, rascunhoCriado = false;
+  function agendarAutosave() { clearTimeout(autosaveTimer); autosaveTimer = setTimeout(guardarRascunho, 600); }
   async function guardarRascunho() {
-    if (form.empresa_hp.value.trim() !== '') return; // não guarda se parecer bot
-
-    const nome = form.nome.value.trim();
-    const contacto = form.contacto.value.trim();
-    const cidade = form.cidade.value.trim();
-    const modalidadeVal = form.modalidade.value;
-    const motivacaoVal = form.motivacao.value.trim();
+    if (form.empresa_hp.value.trim() !== '') return;
+    const nome = form.nome.value.trim(), contacto = form.contacto.value.trim();
+    const cidade = form.cidade.value.trim(), motivacaoVal = form.motivacao.value.trim();
     const experienciaEl = form.querySelector('input[name="experiencia"]:checked');
-
-    // não vale a pena gravar uma linha ainda totalmente vazia
-    if (!nome && !contacto && !cidade && !modalidadeVal && !motivacaoVal) return;
-
+    if (!nome && !contacto && !cidade && !motivacaoVal) return;
     const dados = {
-      nome: nome || null,
-      contacto: contacto || null,
-      cidade: cidade || null,
-      modalidade: modalidadeVal || null,
+      nome: nome || null, contacto: contacto || null, cidade: cidade || null,
+      modalidade: 'full-time',
       experiencia: experienciaEl ? experienciaEl.value === 'sim' : null,
-      operadoras: lerOperadoras() || null,
-      motivacao: motivacaoVal || null,
-      completo: false
+      operadoras: lerOperadoras() || null, motivacao: motivacaoVal || null, completo: false
     };
-
     try {
       const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       if (!rascunhoCriado) {
-        // primeira gravação desta sessão: insert simples, sem depender de upsert/update
         const { error } = await sb.from('candidaturas').insert({ id: draftId, ...dados });
         if (!error) rascunhoCriado = true;
       } else {
-        // já existe rascunho: tenta atualizar a mesma linha (se falhar, não há problema,
-        // o primeiro registo já ficou gravado)
         await sb.from('candidaturas').update(dados).eq('id', draftId);
       }
-    } catch (err) {
-      // falha silenciosa: um autosave que falhe não deve incomodar o candidato
-      console.warn('Autosave falhou:', err);
-    }
+    } catch (err) { console.warn('Autosave falhou:', err); }
   }
-
-  ['nome', 'contacto', 'cidade', 'motivacao'].forEach((name) => {
-    const el = form.elements[name];
-    if (el) el.addEventListener('blur', agendarAutosave);
-  });
-  form.modalidade.addEventListener('change', agendarAutosave);
-  document.querySelectorAll('input[name="experiencia"], input[name="operadora"]').forEach((el) => {
-    el.addEventListener('change', agendarAutosave);
-  });
+  ['nome', 'contacto', 'cidade', 'motivacao'].forEach((n) => { const el = form.elements[n]; if (el) el.addEventListener('blur', agendarAutosave); });
+  document.querySelectorAll('input[name="experiencia"], input[name="operadora"]').forEach((el) => el.addEventListener('change', agendarAutosave));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    // honeypot: se este campo invisível vier preenchido, é quase certo um bot.
-    // Fingimos sucesso sem gravar nada.
+    if (!form.checkValidity()) { form.reportValidity(); return; }
     if (form.empresa_hp.value.trim() !== '') {
       showStatus('ok', 'Candidatura enviada com sucesso! Entraremos em contacto em breve.');
-      form.reset();
-      return;
+      form.reset(); return;
     }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'A enviar…';
-
+    submitBtn.disabled = true; submitBtn.textContent = 'A enviar…';
     try {
       const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-      const nome = form.nome.value.trim();
-      const contacto = form.contacto.value.trim();
-      const cidade = form.cidade.value.trim();
-      const modalidade = form.modalidade.value;
-      const motivacao = form.motivacao.value.trim();
       const experienciaEl = form.querySelector('input[name="experiencia"]:checked');
       const file = anexo.files[0] || null;
-
-      let cvPath = null;
-      let cvFilename = null;
-
+      let cvPath = null, cvFilename = null;
       if (file) {
         const safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, '_');
         const path = `${Date.now()}_${safeName}`;
-        const { error: uploadError } = await sb.storage
-          .from('cvs')
-          .upload(path, file);
+        const { error: uploadError } = await sb.storage.from('cvs').upload(path, file);
         if (uploadError) throw uploadError;
-        cvPath = path;
-        cvFilename = file.name;
+        cvPath = path; cvFilename = file.name;
       }
-
-      const candidaturaPayload = {
-        nome,
-        contacto,
-        cidade: cidade || null,
-        modalidade: modalidade || null,
+      const payload = {
+        nome: form.nome.value.trim(), contacto: form.contacto.value.trim(),
+        cidade: form.cidade.value.trim() || null, modalidade: 'full-time',
         experiencia: experienciaEl ? experienciaEl.value === 'sim' : null,
-        operadoras: lerOperadoras() || null,
-        motivacao: motivacao || null,
-        cv_path: cvPath,
-        cv_filename: cvFilename,
-        completo: true
+        operadoras: lerOperadoras() || null, motivacao: form.motivacao.value.trim() || null,
+        cv_path: cvPath, cv_filename: cvFilename, completo: true
       };
-
-      let { error: insertError } = await sb.from('candidaturas')
-        .upsert({ id: draftId, ...candidaturaPayload }, { onConflict: 'id' });
-
+      let { error: insertError } = await sb.from('candidaturas').upsert({ id: draftId, ...payload }, { onConflict: 'id' });
       if (insertError) {
-        // plano B: se a atualização do rascunho falhar por qualquer motivo,
-        // grava a candidatura como um registo novo em vez de a perder.
-        console.warn('Upsert falhou, a tentar como registo novo:', insertError);
-        const novoId = (window.crypto && crypto.randomUUID)
-          ? crypto.randomUUID()
-          : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
-        const retry = await sb.from('candidaturas').insert({ id: novoId, ...candidaturaPayload });
+        const novoId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+        const retry = await sb.from('candidaturas').insert({ id: novoId, ...payload });
         insertError = retry.error;
       }
       if (insertError) throw insertError;
-
       showStatus('ok', 'Candidatura enviada com sucesso! Entraremos em contacto em breve.');
-      form.reset();
-      operadorasField.style.display = 'none';
-      fileLabel.textContent = 'Toca para escolher o ficheiro';
-      fileName.textContent = '';
+      form.reset(); operadorasField.style.display = 'none';
+      fileLabel.textContent = 'Toca para escolher o ficheiro'; fileName.textContent = '';
     } catch (err) {
       console.error(err);
       showStatus('err', 'Não foi possível enviar a candidatura. Tenta novamente.');
     } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Enviar candidatura →';
+      submitBtn.disabled = false; submitBtn.textContent = 'Enviar candidatura →';
     }
   });
 </script>
-
-<!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
-
 </body>
 </html>
