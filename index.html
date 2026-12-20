@@ -188,7 +188,37 @@
   .sticky-cta.show{transform:none}
   .sticky-cta .btn{width:100%;max-width:520px}
   @media(min-width:900px){.sticky-cta{display:none}footer{padding-bottom:46px}}
+
+  /* (20/12) candidatura rápida no topo + aviso de cookies */
+  .quick{scroll-margin-top:90px;margin-top:22px;background:linear-gradient(180deg,#1b1b1e,#131315);border:1px solid var(--line-gold);border-radius:20px;padding:20px 18px;max-width:560px;opacity:0;transform:translateY(16px);animation:rise .7s .2s ease forwards}
+  .quick h3{font-family:'Archivo',sans-serif;font-size:20px;font-weight:800;margin:0 0 4px;color:var(--ink)}
+  .quick p.q-sub{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+  .quick .q-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.quick .q-row{grid-template-columns:1fr}}
+  .quick input[type=text],.quick input[type=tel]{width:100%;background:#0e0e10;border:1px solid var(--line);border-radius:12px;padding:15px 14px;color:var(--ink);font:inherit;font-size:16px}
+  .quick input:focus{outline:none;border-color:var(--gold)}
+  .quick .q-consent{display:flex;gap:10px;align-items:flex-start;margin:12px 0 14px;color:var(--muted);font-size:13px;line-height:1.45}
+  .quick .q-consent input{margin-top:3px;width:18px;height:18px;flex:0 0 18px;accent-color:var(--gold)}
+  .quick .btn{width:100%}
+  .quick .q-note{margin:10px 0 0;text-align:center;color:var(--muted);font-size:12.5px}
+  .quick .q-msg{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:600;font-size:14.5px}
+  .quick .q-msg.ok{display:block;background:rgba(60,180,110,.14);color:#7ee2a8;border:1px solid rgba(60,180,110,.4)}
+  .quick .q-msg.err{display:block;background:rgba(226,33,63,.14);color:#ff8fa1;border:1px solid rgba(226,33,63,.4)}
+  .cookie-bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:80;display:none;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:rgba(22,22,24,.97);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--muted);font-size:13px;box-shadow:0 20px 50px -20px rgba(0,0,0,.9)}
+  .cookie-bar.show{display:flex;flex-wrap:nowrap}
+  .cookie-bar span{flex:1 1 auto;font-size:12px;line-height:1.3}
+  @media(max-width:700px){.hero{padding-top:22px}.brands{margin-bottom:14px;padding:6px 14px}.hero h1{font-size:36px}}
+  .cookie-bar button{flex:0 0 auto;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+  .cookie-bar .ck-ok{background:var(--gold);color:#17130a}
+  .cookie-bar .ck-no{background:transparent;color:var(--muted);border:1px solid var(--line)}
 </style>
+<!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+(function(){ var c=null; try{ c=localStorage.getItem('ck_medir'); }catch(e){}
+  fbq('consent', c==='sim' ? 'grant' : 'revoke');
+  fbq('init','1316097539056835'); fbq('track','PageView'); })();
+</script>
 </head>
 <body>
 
@@ -211,7 +241,7 @@
       <a href="#processo">Como funciona</a>
       <a href="#faq">Perguntas</a>
     </nav>
-    <a href="#candidatura" class="btn btn-primary btn-small">Candidatar-me →</a>
+    <a href="#quickForm" class="btn btn-primary btn-small">Candidatar-me →</a>
   </div>
 </header>
 
@@ -223,9 +253,23 @@
     <div>
       <div class="brands"><span class="n">VODAFONE</span><i></i><span class="n">REPSOL</span><i></i><span class="n">PROSEGUR</span></div>
       <h1>Uma carteira.<br><em>Três marcas de topo.</em><br>O teu horário.</h1>
+      <form class="quick" id="quickForm" novalidate>
+        <h3>Candidata-te em 20 segundos</h3>
+        <p class="q-sub">Deixa o teu nome e telemóvel. Nós ligamos-te.</p>
+        <div class="q-row">
+          <input type="text" id="qNome" name="qNome" placeholder="O teu nome" autocomplete="name" required>
+          <input type="tel" id="qContacto" name="qContacto" placeholder="Telemóvel (9XX XXX XXX)" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <label class="q-consent">
+          <input type="checkbox" id="qConsent" required>
+          <span>Autorizo o contacto para efeitos de recrutamento e o tratamento dos meus dados pessoais para este fim.</span>
+        </label>
+        <button type="submit" class="btn btn-primary" id="qBtn">Quero candidatar-me →</button>
+        <div class="q-msg" id="qMsg" role="status" aria-live="polite"></div>
+        <p class="q-note">Full-time · 35h semanais · presencial em Coimbra · início a 11 de janeiro</p>
+      </form>
       <p class="lead">Gere clientes <b>Vodafone, Repsol e Prosegur Alarmes</b> numa estrutura que <b>duplicou resultados nos últimos 12 meses</b>. 35h semanais, horário à tua escolha entre as 09:00 e as 21:00, leads qualificadas e as comissões mais competitivas de telecomunicações em Coimbra.</p>
       <div class="hero-cta">
-        <a href="#candidatura" class="btn btn-primary">Candidatar-me agora →</a>
         <a href="#remuneracao" class="btn btn-ghost">Ver remuneração</a>
       </div>
       <div class="countdown" id="countdown" aria-live="off">
@@ -443,7 +487,12 @@
   </div>
 </footer>
 
-<div class="sticky-cta" id="stickyCta"><a href="#candidatura" class="btn btn-primary">Candidatar-me →</a></div>
+<div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Cookies">
+  <span>Cookies só para medir os nossos anúncios.</span>
+  <button type="button" class="ck-no" id="ckNo">Recusar</button>
+  <button type="button" class="ck-ok" id="ckOk">Aceitar</button>
+</div>
+<div class="sticky-cta" id="stickyCta"><a href="#quickForm" class="btn btn-primary" id="stickyBtn">Candidatar-me →</a></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
@@ -455,23 +504,42 @@
     ? crypto.randomUUID()
     : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
+  // (20/12) de que anúncio veio a visita (o link do anúncio traz utm_source / utm_campaign / utm_content)
+  const UTM = (() => { const q = new URLSearchParams(location.search); const v = (k) => (q.get(k) || '').slice(0, 120) || null;
+    return { utm_source: v('utm_source') || (q.get('fbclid') ? 'facebook' : null), utm_campaign: v('utm_campaign'), utm_content: v('utm_content') }; })();
+  const pixel = (ev) => { try { if (window.fbq) fbq('track', ev); } catch (e) {} };
+  let pixelLead = false, pixelRegisto = false;
+  const medirInicio = () => { if (!pixelLead) { pixelLead = true; pixel('Lead'); } };
+  const medirCandidatura = () => { medirInicio(); if (!pixelRegisto) { pixelRegisto = true; pixel('CompleteRegistration'); } };
+
+  // Aviso de cookies: o píxel só mede depois de «Aceitar»
+  (() => { const bar = document.getElementById('cookieBar'); let c = null; try { c = localStorage.getItem('ck_medir'); } catch (e) {}
+    if (!c) bar.classList.add('show');
+    const fechar = (sim) => { try { localStorage.setItem('ck_medir', sim ? 'sim' : 'nao'); } catch (e) {} bar.classList.remove('show'); try { if (window.fbq) fbq('consent', sim ? 'grant' : 'revoke'); } catch (e) {} };
+    document.getElementById('ckOk').onclick = () => fechar(true);
+    document.getElementById('ckNo').onclick = () => fechar(false); })();
+
   // Regista a entrada
   (async () => {
     try {
       const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       await sb.from('eventos_visita').insert({
         visit_id: draftId, evento: 'entrada',
-        referrer: document.referrer || null, user_agent: navigator.userAgent
+        referrer: document.referrer || null, user_agent: navigator.userAgent, ...UTM
       });
     } catch (err) { console.warn('Registo de entrada falhou:', err); }
   })();
 
   // Regista a saída
+  let saidaEnviada = false;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') saidaEnviada = false; });
   function registarSaida() {
     try {
-      const url = `${SUPABASE_URL}/rest/v1/eventos_visita?apikey=${SUPABASE_ANON_KEY}`;
-      const corpo = JSON.stringify({ visit_id: draftId, evento: 'saida' });
-      navigator.sendBeacon(url, new Blob([corpo], { type: 'application/json' }));
+      // (20/12) com fetch+keepalive a saída fica mesmo gravada (o sendBeacon com JSON era recusado pelo browser)
+      if (saidaEnviada) return; saidaEnviada = true;
+      fetch(`${SUPABASE_URL}/rest/v1/eventos_visita`, { method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, Prefer: 'return=minimal' },
+        body: JSON.stringify({ visit_id: draftId, evento: 'saida' }) }).catch(() => {});
     } catch (err) {}
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') registarSaida(); });
@@ -550,7 +618,7 @@
   }
 
   // Autosave do rascunho
-  let autosaveTimer = null, rascunhoCriado = false;
+  let autosaveTimer = null, rascunhoCriado = false, candidaturaRapida = false;
   function agendarAutosave() { clearTimeout(autosaveTimer); autosaveTimer = setTimeout(guardarRascunho, 600); }
   async function guardarRascunho() {
     if (form.empresa_hp.value.trim() !== '') return;
@@ -562,18 +630,53 @@
       nome: nome || null, contacto: contacto || null, cidade: cidade || null,
       modalidade: 'full-time',
       experiencia: experienciaEl ? experienciaEl.value === 'sim' : null,
-      operadoras: lerOperadoras() || null, motivacao: motivacaoVal || null, completo: false
+      operadoras: lerOperadoras() || null, motivacao: motivacaoVal || null, ...UTM
     };
+    if (!candidaturaRapida) dados.completo = false;   // quem já enviou a candidatura rápida continua completo
     try {
       const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       if (!rascunhoCriado) {
         const { error } = await sb.from('candidaturas').insert({ id: draftId, ...dados });
-        if (!error) rascunhoCriado = true;
+        if (!error) { rascunhoCriado = true; medirInicio(); }
       } else {
         await sb.from('candidaturas').update(dados).eq('id', draftId);
       }
     } catch (err) { console.warn('Autosave falhou:', err); }
   }
+  // (20/12) candidatura rápida no topo: nome + telemóvel já contam como candidatura; o resto é opcional
+  const quick = document.getElementById('quickForm'), qMsg = document.getElementById('qMsg'), qBtn = document.getElementById('qBtn');
+  const qMostra = (tipo, txt) => { qMsg.className = 'q-msg ' + tipo; qMsg.textContent = txt; };
+  quick.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nome = quick.qNome.value.trim(), tel = quick.qContacto.value.replace(/[^0-9+]/g, '');
+    if (nome.length < 2) { qMostra('err', 'Escreve o teu nome.'); quick.qNome.focus(); return; }
+    if (tel.replace(/^\+?351/, '').length < 9) { qMostra('err', 'Escreve um telemóvel válido (9 algarismos).'); quick.qContacto.focus(); return; }
+    if (!document.getElementById('qConsent').checked) { qMostra('err', 'Falta autorizar o contacto (o quadradinho por baixo).'); return; }
+    qBtn.disabled = true; qBtn.textContent = 'A enviar…';
+    try {
+      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const dados = { nome, contacto: quick.qContacto.value.trim(), modalidade: 'full-time', completo: true, ...UTM };
+      let erro = null;
+      if (rascunhoCriado) { const r = await sb.from('candidaturas').update(dados).eq('id', draftId); erro = r.error; }
+      else { const r = await sb.from('candidaturas').insert({ id: draftId, ...dados }); erro = r.error; }
+      if (erro) throw erro;
+      rascunhoCriado = true; candidaturaRapida = true; medirCandidatura();
+      form.nome.value = nome; form.contacto.value = quick.qContacto.value.trim(); document.getElementById('consentimento').checked = true;
+      quick.querySelectorAll('input,button,label').forEach((el) => { el.style.display = 'none'; });
+      quick.querySelector('.q-row').style.display = 'none';
+      qMostra('ok', '✅ Candidatura recebida, ' + nome.split(' ')[0] + '! Vamos ligar-te. Se quiseres passar à frente, junta já a tua experiência e o CV (30 segundos).');
+      const mais = document.createElement('a'); mais.href = '#candidatura'; mais.className = 'btn btn-gold'; mais.style.cssText = 'width:100%;margin-top:12px'; mais.textContent = 'Juntar experiência e CV →';
+      quick.appendChild(mais);
+      const h2 = document.querySelector('#candidatura h2'); if (h2) h2.textContent = 'Já temos o teu contacto. Completa aqui.';
+      const sl = document.querySelector('#candidatura .sec-lead'); if (sl) sl.textContent = 'Opcional: quem junta a experiência e o CV é contactado primeiro.';
+      submitBtn.textContent = 'Juntar à minha candidatura →';
+      const sb2 = document.getElementById('stickyBtn'); if (sb2) { sb2.href = '#candidatura'; sb2.textContent = 'Juntar experiência e CV →'; }
+    } catch (err) {
+      console.error(err); qMostra('err', 'Não foi possível enviar. Tenta outra vez.');
+      qBtn.disabled = false; qBtn.textContent = 'Quero candidatar-me →';
+    }
+  });
+
   ['nome', 'contacto', 'cidade', 'motivacao'].forEach((n) => { const el = form.elements[n]; if (el) el.addEventListener('blur', agendarAutosave); });
   document.querySelectorAll('input[name="experiencia"], input[name="operadora"]').forEach((el) => el.addEventListener('change', agendarAutosave));
 
@@ -602,7 +705,7 @@
         cidade: form.cidade.value.trim() || null, modalidade: 'full-time',
         experiencia: experienciaEl ? experienciaEl.value === 'sim' : null,
         operadoras: lerOperadoras() || null, motivacao: form.motivacao.value.trim() || null,
-        cv_path: cvPath, cv_filename: cvFilename, completo: true
+        cv_path: cvPath, cv_filename: cvFilename, completo: true, ...UTM
       };
       let { error: insertError } = await sb.from('candidaturas').upsert({ id: draftId, ...payload }, { onConflict: 'id' });
       if (insertError) {
@@ -611,6 +714,7 @@
         insertError = retry.error;
       }
       if (insertError) throw insertError;
+      medirCandidatura();
       showStatus('ok', 'Candidatura enviada com sucesso! Entraremos em contacto em breve.');
       form.reset(); operadorasField.style.display = 'none';
       fileLabel.textContent = 'Toca para escolher o ficheiro'; fileName.textContent = '';
@@ -618,7 +722,7 @@
       console.error(err);
       showStatus('err', 'Não foi possível enviar a candidatura. Tenta novamente.');
     } finally {
-      submitBtn.disabled = false; submitBtn.textContent = 'Enviar candidatura →';
+      submitBtn.disabled = false; submitBtn.textContent = candidaturaRapida ? 'Juntar à minha candidatura →' : 'Enviar candidatura →';
     }
   });
 </script>
