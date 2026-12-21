@@ -707,7 +707,10 @@
         operadoras: lerOperadoras() || null, motivacao: form.motivacao.value.trim() || null,
         cv_path: cvPath, cv_filename: cvFilename, completo: true, ...UTM
       };
-      let { error: insertError } = await sb.from('candidaturas').upsert({ id: draftId, ...payload }, { onConflict: 'id' });
+      // (21/12) se a pessoa já tem linha (rascunho ou candidatura rápida) atualiza essa mesma linha, para não ficar em duplicado
+      let insertError = null;
+      if (rascunhoCriado) { const r = await sb.from('candidaturas').update(payload).eq('id', draftId); insertError = r.error; }
+      else { const r = await sb.from('candidaturas').insert({ id: draftId, ...payload }); insertError = r.error; if (!r.error) rascunhoCriado = true; }
       if (insertError) {
         const novoId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
         const retry = await sb.from('candidaturas').insert({ id: novoId, ...payload });
