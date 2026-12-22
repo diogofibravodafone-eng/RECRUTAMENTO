@@ -8,8 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Supreme — Assistente Comercial | Vodafone, Repsol & Prosegur | Coimbra">
 <meta property="og:description" content="3 marcas de topo, uma só carteira de clientes. 35h flexíveis, comissões competitivas e formação a 11 de janeiro.">
-<meta property="og:image" content="https://supreme-recrutamento.vercel.app/poster.jpg">
-<meta property="og:url" content="https://supreme-recrutamento.vercel.app/">
+<meta property="og:image" content="https://recrutamento-smoky.vercel.app/poster.jpg">
+<meta property="og:url" content="https://recrutamento-smoky.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0C">
 
@@ -53,9 +53,9 @@
   .logo-row{display:flex;align-items:center;gap:10px}
   .logo{font-family:'Archivo',sans-serif;font-weight:900;font-size:22px;letter-spacing:.06em}
   .logo span{color:var(--gold);font-size:12px;vertical-align:super}
-  .nav-links{display:none;gap:28px;font-size:14.5px;font-weight:500;color:var(--muted)}
+  .nav-links{display:none;gap:20px;font-size:14px;white-space:nowrap;font-weight:500;color:var(--muted)}
   .nav-links a{text-decoration:none}.nav-links a:hover{color:var(--ink)}
-  @media(min-width:900px){.nav-links{display:flex}}
+  @media(min-width:1080px){.nav-links{display:flex}}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 30px;border-radius:999px;border:none;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
   .btn-primary{background:var(--red);color:#fff;box-shadow:0 14px 34px -8px rgba(226,33,63,.6)}
@@ -211,6 +211,44 @@
   .cookie-bar button{flex:0 0 auto;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
   .cookie-bar .ck-ok{background:var(--gold);color:#17130a}
   .cookie-bar .ck-no{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  /* (22/12) APRESENTAÇÃO DA EMPRESA: quem somos, prémios, escritório, contactos */
+  .em-alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .em-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px}
+  @media(min-width:760px){.em-nums{grid-template-columns:repeat(4,1fr)}}
+  .em-num{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .em-num b{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(32px,4.4vw,50px);line-height:1;background:linear-gradient(135deg,#F3E2B6,#D4AF5F);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .em-num span{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+  .em-cards{display:grid;gap:16px;margin-top:22px}
+  @media(min-width:860px){.em-cards{grid-template-columns:repeat(3,1fr)}}
+  .em-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:8px}
+  .em-card .tag{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:999px;padding:5px 12px}
+  .em-card h3{font-size:23px;margin-top:6px}
+  .em-card p{color:var(--muted);margin:0;font-size:15.5px}
+  .em-premios{display:grid;gap:18px;margin-top:38px}
+  @media(min-width:760px){.em-premios{grid-template-columns:repeat(2,1fr)}}
+  .em-premio{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,rgba(212,175,95,.10),rgba(212,175,95,.02));border:1px solid var(--line-gold);border-radius:var(--radius);padding:18px}
+  .em-premio img{border-radius:12px;aspect-ratio:3/4;object-fit:cover;width:150px;height:auto}
+  .em-premio small{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
+  .em-premio h3{font-size:clamp(22px,2.6vw,30px);margin:8px 0 6px}
+  .em-premio p{color:var(--muted);margin:0;font-size:15px}
+  @media(max-width:460px){.em-premio{grid-template-columns:104px 1fr;gap:14px}.em-premio img{width:104px}}
+  .em-fotos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:38px}
+  @media(min-width:860px){.em-fotos{grid-template-columns:repeat(4,1fr)}}
+  .em-fotos figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:4/5}
+  .em-fotos img{width:100%;height:100%;object-fit:cover}
+  .em-fotos figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;font-size:13px;font-weight:600;background:linear-gradient(180deg,transparent,rgba(11,11,12,.85))}
+  .em-cont{display:grid;gap:18px;margin-top:38px}
+  @media(min-width:900px){.em-cont{grid-template-columns:1fr 1fr}}
+  .em-caixa{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:18px;align-content:start}
+  .em-linha{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+  .em-linha i{width:44px;height:44px;border-radius:12px;background:rgba(212,175,95,.12);border:1px solid var(--line-gold);display:grid;place-items:center;font-style:normal;font-size:19px}
+  .em-linha small{display:block;color:var(--muted);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  .em-linha b,.em-linha a{font-size:17.5px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+  .em-linha a:hover{color:var(--gold-soft)}
+  .em-botoes{display:flex;flex-wrap:wrap;gap:12px}
+  .em-mapa{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:360px;background:var(--card)}
+  .em-mapa iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+  section[id]{scroll-margin-top:72px}
 </style>
 <!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
 <script>
@@ -237,9 +275,12 @@
     </div>
     <nav class="nav-links">
       <a href="#porque">Porquê nós</a>
+      <a href="#empresa">A empresa</a>
+      <a href="#premios">Prémios</a>
       <a href="#remuneracao">Remuneração</a>
       <a href="#processo">Como funciona</a>
       <a href="#faq">Perguntas</a>
+      <a href="#contactos">Contactos</a>
     </nav>
     <a href="#quickForm" class="btn btn-primary btn-small">Candidatar-me →</a>
   </div>
@@ -339,6 +380,60 @@
         <h3>Equipa e apoio</h3>
         <p>Escritório em Coimbra e back office disponível 7 dias por semana. Nunca estás sozinho com uma dúvida ou um cliente.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- A EMPRESA -->
+<section class="em-alt" id="empresa">
+  <div class="wrap">
+    <div class="eyebrow">A empresa</div>
+    <h2>Quem é a Supreme.</h2>
+    <p class="sec-lead">Somos uma equipa comercial de Coimbra. Trabalhamos telecomunicações, energia e segurança com três marcas de referência e acompanhamos cada cliente até estar tudo a funcionar.</p>
+    <div class="em-nums">
+      <div class="em-num"><b>50+</b><span>comerciais na equipa</span></div>
+      <div class="em-num"><b>3</b><span>marcas de referência</span></div>
+      <div class="em-num"><b>2</b><span>prémios Zona Centro em 2026</span></div>
+      <div class="em-num"><b>1</b><span>escritório próprio em Coimbra</span></div>
+    </div>
+    <div class="em-cards">
+      <article class="em-card"><span class="tag">Telecomunicações</span><h3>Vodafone</h3><p>Internet, televisão e telemóvel para casa e para empresas.</p></article>
+      <article class="em-card"><span class="tag">Energia</span><h3>Repsol</h3><p>Eletricidade e gás, com simulação a partir da fatura do cliente.</p></article>
+      <article class="em-card"><span class="tag">Segurança</span><h3>Prosegur Alarmes</h3><p>Alarmes para habitação e para negócio.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PRÉMIOS -->
+<section id="premios">
+  <div class="wrap">
+    <div class="eyebrow">Reconhecimento</div>
+    <h2>Premiados na Zona Centro.</h2>
+    <p class="sec-lead">No Field Marketing Summit 2026 da Vodafone, a equipa trouxe dois prémios para Coimbra.</p>
+    <div class="em-premios">
+      <article class="em-premio">
+        <img src="img/premio-chefe-equipa.jpg" alt="Troféu dourado em forma de microfone com a placa «Melhor Chefe de Equipa Zona Centro», Field Marketing Summit 2026" width="720" height="957" loading="lazy">
+        <div><small>Field Marketing Summit 2026</small><h3>Melhor Chefe de Equipa</h3><p>Zona Centro</p></div>
+      </article>
+      <article class="em-premio">
+        <img src="img/premio-comercial.jpg" alt="Troféu dourado em forma de microfone com a placa «Melhor Comercial Zona Centro», Field Marketing Summit 2026" width="720" height="957" loading="lazy">
+        <div><small>Field Marketing Summit 2026</small><h3>Melhor Comercial</h3><p>Zona Centro</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ESCRITÓRIO -->
+<section class="em-alt" id="escritorio">
+  <div class="wrap">
+    <div class="eyebrow">O nosso espaço</div>
+    <h2>Um escritório feito para a equipa.</h2>
+    <p class="sec-lead">Postos de trabalho equipados, salas de reunião e de formação, no Vale das Flores.</p>
+    <div class="em-fotos">
+      <figure><img src="img/escritorio-neon.jpg" alt="Letreiro luminoso Supreme na parede do escritório" loading="lazy" width="720" height="1280"><figcaption>Vale das Flores, Coimbra</figcaption></figure>
+      <figure><img src="img/escritorio-sala.jpg" alt="Sala de trabalho com secretárias brancas e cadeiras pretas e vermelhas" loading="lazy" width="720" height="1280"><figcaption>Sala de trabalho</figcaption></figure>
+      <figure><img src="img/escritorio-reuniao.jpg" alt="Sala de reuniões com mesa preta, cadeiras e ecrã na parede" loading="lazy" width="720" height="1280"><figcaption>Sala de reuniões</figcaption></figure>
+      <figure><img src="img/escritorio-posto.jpg" alt="Posto de trabalho com ecrã curvo a mostrar o logótipo Supreme Sales Experts" loading="lazy" width="720" height="1280"><figcaption>Posto de trabalho</figcaption></figure>
     </div>
   </div>
 </section>
@@ -476,13 +571,37 @@
   </div>
 </section>
 
+<!-- CONTACTOS -->
+<section class="em-alt" id="contactos">
+  <div class="wrap">
+    <div class="eyebrow">Contactos</div>
+    <h2>Onde estamos.</h2>
+    <div class="em-cont">
+      <div class="em-caixa">
+        <div class="em-linha"><i aria-hidden="true">📍</i><div><small>Escritório</small><b>Estrada da Beira, Loja 162<br>3030-173 Coimbra</b></div></div>
+        <div class="em-linha"><i aria-hidden="true">📞</i><div><small>Telefone</small><a href="tel:+351910644444">910 644 444</a></div></div>
+        <!-- EMAIL (ligar quando a caixa recrutamento@supreme-sales.pt existir)
+        <div class="em-linha"><i aria-hidden="true">✉️</i><div><small>Enviar currículo por email</small><a href="mailto:recrutamento@supreme-sales.pt">recrutamento@supreme-sales.pt</a></div></div>
+        -->
+        <div class="em-botoes">
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/syM8drsHHpWVs7b26" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          <a class="btn btn-ghost" href="#quickForm">Candidatar-me</a>
+        </div>
+      </div>
+      <div class="em-mapa">
+        <iframe title="Mapa do escritório Supreme, Estrada da Beira 162, Coimbra" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Estrada%20da%20Beira%20162%2C%203030-173%20Coimbra&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <div class="foot-logo">SUPREME SALES EXPERTS<span style="color:var(--gold);font-size:12px;vertical-align:super">®</span></div>
-    <p>Escritório · Vale das Flores, Coimbra</p>
-    <p>Vodafone · Repsol · Prosegur</p>
+    <p>Estrada da Beira, Loja 162 · 3030-173 Coimbra (Vale das Flores)</p>
+    <p>Vodafone, Repsol e Prosegur são marcas dos respetivos titulares.</p>
     <p>© 2026 Supreme. Todos os direitos reservados.</p>
   </div>
 </footer>
