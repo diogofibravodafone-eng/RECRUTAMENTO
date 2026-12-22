@@ -11,267 +11,248 @@
 <meta property="og:image" content="https://www.supreme-sales.pt/poster.jpg">
 <meta property="og:url" content="https://www.supreme-sales.pt/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#000000">
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/manrope-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/manrope-latin-600-normal.woff2') format('woff2')}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/manrope-latin-700-normal.woff2') format('woff2')}
+  @font-face{font-family:'Manrope';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/manrope-latin-800-normal.woff2') format('woff2')}
+  @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/instrument-serif-latin-400-normal.woff2') format('woff2')}
+  @font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/instrument-serif-latin-400-italic.woff2') format('woff2')}
 
   :root{
-    --bg:#0B0B0C;
-    --bg2:#111113;
-    --card:#161618;
-    --line:rgba(255,255,255,.10);
-    --line-gold:rgba(212,175,95,.35);
-    --red:#E2213F;
-    --red-dark:#B8112C;
-    --gold:#D4AF5F;
-    --gold-soft:#E9D3A0;
-    --ink:#F5F3EE;
-    --muted:#A6A29A;
-    --radius:18px;
+    --palco:#000;            /* fundo: o palco */
+    --pano:#0d0c0a;          /* superfícies */
+    --pano-2:#16140f;
+    --ouro:#c9a24b;          /* o dourado dos troféus */
+    --ouro-claro:#f0dfb0;
+    --vermelho:#e3122b;      /* a base dos troféus e o néon do escritório */
+    --vermelho-esc:#b30d20;
+    --marfim:#f4efe6;
+    --cinza:#a39c8f;
+    --fio:rgba(240,223,176,.16);
+    --fio-forte:rgba(240,223,176,.34);
     --max:1180px;
+    --serif:'Instrument Serif','Times New Roman',serif;
+    --sans:'Manrope',system-ui,sans-serif;
+    /* nomes antigos, usados por estilos em linha do código */
+    --gold:var(--ouro);--gold-soft:var(--ouro-claro);--red:var(--vermelho);--line:var(--fio);--muted:var(--cinza);--ink:var(--marfim);--card:var(--pano)
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:'Archivo',sans-serif;font-weight:900;line-height:1.04;margin:0;letter-spacing:-.02em}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{margin:0;background:var(--palco);color:var(--marfim);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.012em;line-height:1}
+  p{margin:0}
   a{color:inherit}
   img,video{max-width:100%;display:block}
+  :focus-visible{outline:2px solid var(--ouro-claro);outline-offset:3px;border-radius:4px}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  section{padding:84px 0}
-  .eyebrow{color:var(--gold);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.18em;margin-bottom:14px}
-  h2{font-size:clamp(32px,5vw,54px)}
-  .sec-lead{color:var(--muted);font-size:18px;max-width:58ch;margin-top:16px}
+  section[id],form[id],div[id]{scroll-margin-top:84px}
 
-  /* BANNER + NAV */
-  .top-banner{background:linear-gradient(90deg,var(--red-dark),var(--red));color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:10px 16px;letter-spacing:.02em}
-  .top-banner b{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 24px;max-width:var(--max);margin:0 auto}
-  .logo-row{display:flex;align-items:center;gap:10px}
-  .logo{font-family:'Archivo',sans-serif;font-weight:900;font-size:22px;letter-spacing:.06em}
-  .logo span{color:var(--gold);font-size:12px;vertical-align:super}
-  .nav-links{display:none;gap:20px;font-size:14px;white-space:nowrap;font-weight:500;color:var(--muted)}
-  .nav-links a{text-decoration:none}.nav-links a:hover{color:var(--ink)}
-  @media(min-width:1080px){.nav-links{display:flex}}
+  /* botões */
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:16px;line-height:1;padding:17px 28px;border-radius:12px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+  .btn-primary{background:var(--vermelho);color:#fff}
+  .btn-primary:hover{background:var(--vermelho-esc)}
+  .btn-gold{background:var(--ouro-claro);color:#17130a}
+  .btn-gold:hover{background:#fff}
+  .btn-ghost{background:transparent;color:var(--marfim);border-color:var(--fio-forte)}
+  .btn-ghost:hover{border-color:var(--ouro-claro);color:var(--ouro-claro)}
+  .btn-small{padding:12px 20px;font-size:14.5px;border-radius:10px}
+  .btn:disabled{opacity:.6;cursor:default}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:16px;padding:15px 30px;border-radius:999px;border:none;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
-  .btn-primary{background:var(--red);color:#fff;box-shadow:0 14px 34px -8px rgba(226,33,63,.6)}
-  .btn-primary:hover{background:#F02A49;transform:translateY(-2px);box-shadow:0 18px 40px -8px rgba(226,33,63,.75)}
-  .btn-gold{background:linear-gradient(135deg,#E9D3A0,#D4AF5F);color:#1a1405;box-shadow:0 14px 34px -10px rgba(212,175,95,.55)}
-  .btn-gold:hover{transform:translateY(-2px)}
-  .btn-small{padding:10px 20px;font-size:14px}
-  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+  /* faixa da data + navegação */
+  .top-banner{background:var(--ouro-claro);color:#17130a;text-align:center;font-size:13.5px;font-weight:600;padding:9px 16px}
+  .top-banner b{font-weight:800}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--fio)}
+  .nav-inner{display:flex;align-items:center;gap:28px;padding:14px 24px;max-width:var(--max);margin:0 auto}
+  .marca{display:flex;align-items:baseline;gap:12px;text-decoration:none;margin-right:auto;white-space:nowrap}
+  .marca b{font-family:var(--sans);font-weight:800;font-size:19px;letter-spacing:.2em}
+  .marca span{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ouro-claro)}
+  .nav-links{display:none;gap:30px;font-size:15px;font-weight:600}
+  .nav-links a{text-decoration:none;color:var(--cinza)}
+  .nav-links a:hover{color:var(--marfim)}
+  @media(min-width:760px){.nav-links{display:flex}}
+  @media(max-width:430px){.marca span{display:none}}
 
-  /* HERO */
-  .hero{position:relative;padding:72px 0 64px;overflow:hidden;background:
-    radial-gradient(900px 480px at 85% -10%,rgba(226,33,63,.22),transparent 60%),
-    radial-gradient(700px 420px at -5% 30%,rgba(212,175,95,.12),transparent 60%),var(--bg)}
-  .hero-grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
-  @media(min-width:960px){.hero-grid{grid-template-columns:1.2fr .8fr;gap:64px}}
-  .brands{display:inline-flex;align-items:center;flex-wrap:wrap;gap:14px;border:1px solid var(--line-gold);background:rgba(212,175,95,.06);border-radius:999px;padding:9px 20px;margin-bottom:26px}
-  .brands span.n{font-family:'Archivo',sans-serif;font-weight:800;font-size:14px;letter-spacing:.04em}
-  .brands i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
-  .hero h1{font-size:clamp(42px,7.4vw,92px);opacity:0;transform:translateY(16px);animation:rise .7s ease forwards}
-  .hero h1 em{font-style:normal;background:linear-gradient(135deg,#F3E2B6,#D4AF5F 55%,#B08D3E);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);margin-top:24px;max-width:54ch;opacity:0;transform:translateY(16px);animation:rise .7s .12s ease forwards}
-  .hero .lead b{color:var(--ink);font-weight:600}
-  .hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;transform:translateY(16px);animation:rise .7s .24s ease forwards}
-  @keyframes rise{to{opacity:1;transform:none}}
-  .countdown{margin-top:34px;display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;opacity:0;animation:rise .7s .36s ease forwards}
-  .cd-label{font-size:12.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);width:100%;font-weight:600}
-  .cd-box{min-width:78px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px}
-  .cd-box b{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-size:32px;line-height:1;color:var(--gold-soft)}
-  .cd-box span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  /* TOPO: palco com os dois troféus + título + candidatura rápida */
+  .hero{position:relative;padding:46px 0 0;overflow:hidden}
+  .hero-grid{display:grid;gap:34px}
+  @media(min-width:980px){.hero{padding-top:58px}.hero-grid{grid-template-columns:1.12fr .88fr;gap:48px;align-items:start}.hero-txt{padding-bottom:64px}.palco{margin-top:6px}}
+  .hero h1{font-size:clamp(42px,6vw,82px);line-height:.96}
+  .hero h1 i{font-style:italic;color:var(--ouro-claro)}
+  .hero .lead{color:var(--cinza);max-width:54ch;margin-top:22px;font-size:17.5px}
+  .hero .lead b{color:var(--marfim);font-weight:600}
 
-  .video-frame{justify-self:center;width:min(320px,80vw);position:relative}
-  .video-frame::before{content:"";position:absolute;inset:-18px;border:1px solid var(--line-gold);border-radius:34px;pointer-events:none}
-  .video-frame::after{content:"";position:absolute;inset:auto -30px -30px auto;width:140px;height:140px;background:radial-gradient(circle,rgba(226,33,63,.5),transparent 70%);filter:blur(10px);z-index:-1}
-  .video-card{border-radius:26px;overflow:hidden;border:7px solid #1d1d20;background:#000;box-shadow:0 50px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(212,175,95,.25)}
-  .video-card video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
-  .video-caption{text-align:center;font-size:13px;color:var(--muted);margin-top:22px;min-height:18px;transition:opacity .3s}
+  .palco{position:relative;order:-1;display:grid;grid-template-columns:1fr 1fr;align-items:end;justify-items:center;gap:8px;padding:0 6px;isolation:isolate}
+  @media(min-width:980px){.palco{order:0;gap:18px;padding:0 10px}}
+  .palco::before{content:"";position:absolute;z-index:-1;left:50%;bottom:6%;width:132%;aspect-ratio:1.2;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(240,223,176,.34),rgba(201,162,75,.12) 46%,transparent 72%)}
+  .palco::after{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;bottom:0;height:27%;background:linear-gradient(180deg,rgba(240,223,176,.13),transparent 85%);border-top:1px solid var(--fio-forte)}
+  .trofeu{margin:0;text-align:center;width:100%}
+    .trofeu img{height:clamp(170px,40vw,300px);width:auto;margin:0 auto;filter:drop-shadow(0 26px 22px rgba(0,0,0,.75))}
+  .trofeu figcaption{padding:14px 4px 22px}
+  .trofeu figcaption b{min-height:2.1em}
+  .trofeu figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.5vw,32px);line-height:1.05;color:var(--marfim)}
+  .trofeu figcaption span{display:block;margin-top:6px;font-size:13.5px;color:var(--ouro-claro);font-weight:600}
+  .palco-nota{grid-column:1/-1;font-size:13px;color:var(--cinza);text-align:center;padding:0 0 18px}
+  @media(min-width:980px){.trofeu img{height:min(440px,50vh)}}
+  @media(max-width:979px){.trofeu figcaption{padding:8px 2px 10px}.trofeu figcaption span{font-size:12.5px;margin-top:3px}.palco-nota{padding-bottom:10px;font-size:12px}.hero{padding-top:26px}.hero-grid{gap:22px}.quick{margin-top:20px}}
 
-  /* STATS */
-  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);padding:0}
+  /* candidatura rápida */
+  .quick{margin-top:28px;background:var(--pano);border:1px solid var(--fio-forte);border-radius:18px;padding:24px;max-width:560px}
+  .quick h3{font-family:var(--sans);font-weight:800;font-size:18px;letter-spacing:0;line-height:1.3}
+  .quick p.q-sub{margin:4px 0 16px;color:var(--cinza);font-size:15px}
+  .quick .q-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.quick .q-row{grid-template-columns:1fr}.quick{padding:20px}}
+  .quick .q-consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0 16px;color:var(--cinza);font-size:13px;line-height:1.4;font-weight:400}
+  .quick .q-consent input{margin-top:2px;width:18px;height:18px;flex:0 0 18px;accent-color:var(--ouro)}
+  .quick .btn{width:100%}
+  .quick .q-note{margin-top:12px;text-align:center;color:var(--cinza);font-size:13px}
+  .quick .q-msg{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14.5px}
+  .quick .q-msg.ok,.status-msg.ok{display:block;background:rgba(60,180,110,.14);color:#8fe6b3;border:1px solid rgba(60,180,110,.4)}
+  .quick .q-msg.err,.status-msg.err{display:block;background:rgba(227,18,43,.14);color:#ff9aa9;border:1px solid rgba(227,18,43,.45)}
+
+  input[type=text],input[type=tel],textarea{width:100%;background:#000;border:1px solid var(--fio-forte);border-radius:10px;color:var(--marfim);font-family:inherit;font-size:16px;padding:14px 15px}
+  input::placeholder,textarea::placeholder{color:#7d776b}
+  input:focus,textarea:focus{outline:none;border-color:var(--ouro-claro)}
+  textarea{min-height:96px;resize:vertical}
+
+  .countdown{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--cinza);font-size:14.5px}
+  .cd-label{flex:0 0 100%}
+  @media(min-width:520px){.cd-label{flex:0 0 auto}}
+  .cd-box{display:flex;align-items:baseline;gap:6px}
+  .cd-box b{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1;color:var(--ouro-claro);font-variant-numeric:tabular-nums}
+
+  /* quatro factos */
+  .stats{border-top:1px solid var(--fio);border-bottom:1px solid var(--fio);background:var(--pano)}
   .stats-grid{display:grid;grid-template-columns:repeat(2,1fr)}
   @media(min-width:860px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
-  .stat{padding:34px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .stat b{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(34px,4.6vw,56px);line-height:1;background:linear-gradient(135deg,#F3E2B6,#D4AF5F);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+  .stat{padding:30px 22px 28px;border-left:1px solid var(--fio)}
+  .stat:first-child{border-left:0}
+  @media(max-width:859px){.stat:nth-child(odd){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--fio)}}
+  @media(min-width:860px){.stat:first-child{padding-left:0}}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;color:var(--ouro-claro)}
+  .stat span{display:block;margin-top:10px;font-size:14.5px;color:var(--cinza);max-width:22ch}
 
-  /* WHY */
-  .why-grid{margin-top:48px;display:grid;grid-template-columns:1fr;gap:18px}
-  @media(min-width:760px){.why-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(min-width:1040px){.why-grid{grid-template-columns:repeat(3,1fr)}}
-  .why-card{background:linear-gradient(180deg,#19191b,#141416);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;transition:transform .2s,border-color .2s}
-  .why-card:hover{transform:translateY(-5px);border-color:var(--line-gold)}
-  .why-ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(212,175,95,.1);border:1px solid var(--line-gold);margin-bottom:20px;color:var(--gold)}
-  .why-card h3{font-size:22px;margin-bottom:10px}
-  .why-card p{margin:0;color:var(--muted);font-size:15.5px}
-  .why-card.hl{background:linear-gradient(160deg,rgba(226,33,63,.2),#141416 60%);border-color:rgba(226,33,63,.4)}
-  .why-card.hl .why-ico{background:rgba(226,33,63,.15);border-color:rgba(226,33,63,.5);color:#ff6b83}
+  /* secções */
+  .sec{padding:96px 0}
+  @media(max-width:700px){.sec{padding:68px 0}}
+  .sec-pano{background:var(--pano);border-top:1px solid var(--fio);border-bottom:1px solid var(--fio)}
+  h2{font-size:clamp(38px,5.4vw,68px)}
+  .sec-lead{color:var(--cinza);font-size:18px;max-width:56ch;margin-top:18px}
+  .cab{display:grid;gap:8px;margin-bottom:46px}
+  @media(min-width:900px){.cab-2{grid-template-columns:1fr 1fr;align-items:end;gap:60px}.cab-2 .sec-lead{margin-top:0}}
 
-  /* PAY */
-  .pay{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .pay-grid{display:grid;grid-template-columns:1fr;gap:42px;align-items:center}
-  @media(min-width:900px){.pay-grid{grid-template-columns:1fr 1fr;gap:70px}}
-  .pay-list{display:flex;flex-direction:column;gap:14px;margin-top:6px}
-  .pay-item{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
-  .pay-item .num{font-family:'Archivo',sans-serif;font-weight:900;font-size:26px;color:var(--gold);width:36px;flex:none}
-  .pay-item b{display:block;font-size:17px}
-  .pay-item span{font-size:14px;color:var(--muted)}
-  .pay-range{margin-top:26px;font-size:15px;color:var(--muted)}
-  .pay-range b{color:var(--gold-soft);font-family:'Archivo',sans-serif;font-size:20px}
+  /* porquê: lista editorial em duas colunas */
+  .razoes{display:grid;border-top:1px solid var(--fio-forte)}
+  @media(min-width:820px){.razoes{grid-template-columns:1fr 1fr;column-gap:64px}}
+  .razao{padding:28px 0 30px;border-bottom:1px solid var(--fio)}
+  .razao h3{font-size:clamp(27px,2.8vw,34px);margin-bottom:10px}
+  .razao p{color:var(--cinza);max-width:48ch}
 
-  /* STEPS */
-  .steps{margin-top:48px;display:grid;grid-template-columns:1fr;gap:18px;counter-reset:s}
-  @media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
-  .step{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;background:var(--card)}
-  .step::before{counter-increment:s;content:"0" counter(s);font-family:'Archivo',sans-serif;font-weight:900;font-size:44px;color:rgba(212,175,95,.35);display:block;margin-bottom:12px;line-height:1}
-  .step h3{font-size:20px;margin-bottom:8px}
-  .step p{margin:0;font-size:15px;color:var(--muted)}
-  .step.on{border-color:var(--red);background:linear-gradient(160deg,rgba(226,33,63,.16),var(--card))}
-  .step.on::before{color:var(--red)}
+  /* marcas */
+  .marcas{display:grid;gap:0}
+  @media(min-width:820px){.marcas{grid-template-columns:repeat(3,1fr)}}
+  .marca-col{padding:30px 0;border-top:1px solid var(--fio-forte)}
+  @media(min-width:820px){.marca-col{padding:6px 34px 6px;border-top:0;border-left:1px solid var(--fio-forte)}.marca-col:first-child{padding-left:0;border-left:0}}
+  .marca-col small{display:block;font-size:14px;font-weight:700;color:var(--ouro-claro);margin-bottom:10px}
+  .marca-col h3{font-size:clamp(34px,3.6vw,46px);margin-bottom:10px}
+  .marca-col p{color:var(--cinza);max-width:34ch}
 
-  /* MANIFESTO */
-  .manifesto{padding:110px 0;text-align:center;background:radial-gradient(700px 300px at 50% 50%,rgba(226,33,63,.18),transparent 70%),#070708;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .manifesto p{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(32px,5.8vw,72px);line-height:1.08;letter-spacing:-.02em;margin:0}
-  .manifesto p em{font-style:normal;color:var(--gold)}
-  .manifesto small{display:block;margin-top:26px;color:var(--muted);font-size:16px;max-width:52ch;margin-left:auto;margin-right:auto}
+  /* escritório: vídeo + frase da equipa */
+  .casa{display:grid;gap:40px;align-items:center}
+  @media(min-width:900px){.casa{grid-template-columns:minmax(0,360px) 1fr;gap:72px}}
+  .video-card{border-radius:22px;overflow:hidden;border:1px solid var(--fio-forte);background:#000;max-width:360px;margin:0 auto;width:100%}
+  .video-card video{width:100%;aspect-ratio:9/16;object-fit:cover}
+  .video-caption{margin-top:12px;font-size:14px;color:var(--cinza);text-align:center;transition:opacity .2s;min-height:1.6em}
+  .frase{font-family:var(--serif);font-size:clamp(38px,5.6vw,76px);line-height:1.02;letter-spacing:-.012em}
+  .frase i{color:var(--ouro-claro)}
+  .frase-nota{color:var(--cinza);font-size:18px;max-width:44ch;margin-top:24px}
 
-  /* FAQ + FORM */
-  .combo-grid{display:grid;grid-template-columns:1fr;gap:56px}
-  @media(min-width:980px){.combo-grid{grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}}
-  .faq-list{margin-top:30px;display:flex;flex-direction:column;gap:12px}
-  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .faq-item summary{cursor:pointer;list-style:none;padding:20px 22px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  /* remuneração */
+  .pay-grid{display:grid;gap:40px}
+  @media(min-width:900px){.pay-grid{grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}}
+  .pay-list{border-top:1px solid var(--fio-forte)}
+  .pay-item{padding:24px 0;border-bottom:1px solid var(--fio)}
+  .pay-item b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(25px,2.6vw,31px);line-height:1.1}
+  .pay-item span{display:block;margin-top:8px;color:var(--cinza)}
+
+  /* processo: é mesmo uma sequência, por isso leva números */
+  .steps{display:grid;gap:0;counter-reset:s;border-top:1px solid var(--fio-forte)}
+  @media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);border-top:0}}
+  .step{position:relative;padding:26px 0 28px;border-bottom:1px solid var(--fio)}
+  @media(min-width:900px){.step{padding:30px 26px 6px 0;border-bottom:0;border-top:1px solid var(--fio-forte)}.step.on{border-top:2px solid var(--vermelho)}}
+  .step::before{counter-increment:s;content:counter(s);display:block;font-family:var(--serif);font-size:54px;line-height:1;color:var(--ouro);margin-bottom:14px}
+  .step.on::before{color:var(--vermelho)}
+  .step h3{font-family:var(--sans);font-weight:800;font-size:18px;letter-spacing:0;line-height:1.3;margin-bottom:8px}
+  .step p{color:var(--cinza);font-size:15.5px;max-width:30ch}
+
+  /* perguntas + candidatura completa */
+  .combo-grid{display:grid;gap:64px}
+  @media(min-width:980px){.combo-grid{grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}}
+  .combo-grid h2{font-size:clamp(34px,4.2vw,52px)}
+  .faq-list{margin-top:30px;border-top:1px solid var(--fio-forte)}
+  .faq-item{border-bottom:1px solid var(--fio)}
+  .faq-item summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:18px;align-items:center}
   .faq-item summary::-webkit-details-marker{display:none}
-  .faq-item .plus{color:var(--gold);font-size:22px;font-weight:400;transition:transform .2s}
+  .faq-item .plus{color:var(--ouro-claro);font-family:var(--serif);font-size:30px;line-height:.6;transition:transform .2s;flex:none}
   .faq-item[open] .plus{transform:rotate(45deg)}
-  .faq-item p{margin:0;padding:0 22px 20px;color:var(--muted);font-size:15.5px}
+  .faq-item p{padding:0 0 24px;color:var(--cinza);max-width:56ch}
 
-  .form-card{margin-top:28px;background:linear-gradient(180deg,#19191b,#131315);border:1px solid var(--line-gold);border-radius:22px;padding:30px 26px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+  .form-card{margin-top:28px;background:var(--pano);border:1px solid var(--fio-forte);border-radius:18px;padding:28px}
+  @media(max-width:520px){.form-card{padding:20px}}
   .field{margin-bottom:18px}
   .field-row{display:grid;grid-template-columns:1fr;gap:0 16px}
   @media(min-width:640px){.field-row{grid-template-columns:1fr 1fr}}
-  label,legend{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px;color:var(--gold-soft)}
-  .hint{color:var(--muted);font-weight:400}
-  input[type=text],input[type=tel],textarea{width:100%;background:#0d0d0f;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-family:inherit;font-size:16px;padding:14px 16px}
-  textarea{min-height:90px;resize:vertical}
-  input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  label,legend{display:block;font-size:14px;font-weight:700;margin-bottom:8px;color:var(--marfim);padding:0}
+  .hint{color:var(--cinza);font-weight:400}
   fieldset{border:0;padding:0;margin:0 0 18px}
   .radio-row{display:flex;flex-wrap:wrap;gap:10px}
-  .radio-opt{display:inline-flex;align-items:center;gap:8px;background:#0d0d0f;border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:500;margin:0;color:var(--ink)}
-  .radio-opt input{accent-color:var(--red)}
+  .radio-opt{display:inline-flex;align-items:center;gap:8px;background:#000;border:1px solid var(--fio-forte);border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:600;margin:0}
+  .radio-opt input{accent-color:var(--vermelho)}
   #operadorasField{display:none}
-  .file-drop{display:block;border:1.5px dashed var(--line-gold);border-radius:12px;padding:18px;text-align:center;cursor:pointer;color:var(--muted);font-weight:500;margin:0}
+  .file-drop{display:block;border:1.5px dashed var(--fio-forte);border-radius:10px;padding:18px;text-align:center;cursor:pointer;color:var(--cinza);font-weight:600;margin:0}
+  .file-drop:hover{border-color:var(--ouro-claro);color:var(--ouro-claro)}
   .file-drop input{display:none}
-  .file-name{font-size:13px;color:var(--gold-soft);margin-top:6px}
-  .consent{display:flex;gap:12px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:13.5px;margin:6px 0 20px}
-  .consent input{margin-top:4px;accent-color:var(--red)}
+  .file-name{font-size:13px;color:var(--ouro-claro);margin-top:6px}
+  .consent{display:flex;gap:12px;align-items:flex-start;font-weight:400;color:var(--cinza);font-size:13.5px;margin:6px 0 18px}
+  .consent input{margin-top:3px;width:18px;height:18px;flex:0 0 18px;accent-color:var(--ouro)}
   .hp-field{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
-  .status-msg{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:600;font-size:15px}
+  .status-msg{display:none;margin-top:16px;padding:14px 16px;border-radius:10px;font-weight:600;font-size:15px}
   .status-msg.show{display:block}
-  .status-msg.ok{background:rgba(60,180,110,.14);color:#7ee2a8;border:1px solid rgba(60,180,110,.4)}
-  .status-msg.err{background:rgba(226,33,63,.14);color:#ff8fa1;border:1px solid rgba(226,33,63,.4)}
-  .form-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px}
+  .form-note{font-size:13px;color:var(--cinza);text-align:center;margin-top:14px}
 
-  footer{border-top:1px solid var(--line);padding:46px 0 110px;text-align:center;color:var(--muted);font-size:14px}
-  footer .foot-logo{font-family:'Archivo',sans-serif;font-weight:900;font-size:20px;letter-spacing:.06em;color:var(--ink);margin-bottom:10px}
+  /* contactos */
+  .cont{display:grid;gap:26px}
+  @media(min-width:900px){.cont{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:stretch}}
+  .cont-dados{display:grid;gap:26px;align-content:start}
+  .cont-dados small{display:block;font-size:14px;color:var(--cinza);margin-bottom:6px}
+  .cont-dados b,.cont-dados a.txt{font-family:var(--serif);font-weight:400;font-size:clamp(25px,2.6vw,31px);line-height:1.15;text-decoration:none;overflow-wrap:anywhere}
+  .cont-dados a.txt{color:var(--ouro-claro)}
+  .cont-dados a.txt:hover{text-decoration:underline;text-underline-offset:5px}
+  .cont-botoes{display:flex;flex-wrap:wrap;gap:12px}
+  .mapa{border-radius:18px;overflow:hidden;border:1px solid var(--fio-forte);min-height:340px;background:var(--pano)}
+  .mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+  footer{border-top:1px solid var(--fio);padding:44px 0 112px;color:var(--cinza);font-size:14px}
+  footer .foot-logo{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;color:var(--marfim)}
+  footer .foot-logo b{font-weight:800;font-size:17px;letter-spacing:.2em}
+  footer .foot-logo span{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ouro-claro)}
   footer p{margin:4px 0}
+  @media(min-width:900px){footer{padding-bottom:44px}}
 
-  /* CTA fixa (telemóvel) */
-  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,11,12,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;transform:translateY(110%);transition:transform .3s}
+  /* botão fixo no telemóvel + cookies */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(0,0,0,.9);backdrop-filter:blur(12px);border-top:1px solid var(--fio);display:flex;justify-content:center;transform:translateY(110%);transition:transform .25s}
   .sticky-cta.show{transform:none}
   .sticky-cta .btn{width:100%;max-width:520px}
-  @media(min-width:900px){.sticky-cta{display:none}footer{padding-bottom:46px}}
-
-  /* (20/12) candidatura rápida no topo + aviso de cookies */
-  .quick{scroll-margin-top:90px;margin-top:22px;background:linear-gradient(180deg,#1b1b1e,#131315);border:1px solid var(--line-gold);border-radius:20px;padding:20px 18px;max-width:560px;opacity:0;transform:translateY(16px);animation:rise .7s .2s ease forwards}
-  .quick h3{font-family:'Archivo',sans-serif;font-size:20px;font-weight:800;margin:0 0 4px;color:var(--ink)}
-  .quick p.q-sub{margin:0 0 14px;color:var(--muted);font-size:14.5px}
-  .quick .q-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media(max-width:520px){.quick .q-row{grid-template-columns:1fr}}
-  .quick input[type=text],.quick input[type=tel]{width:100%;background:#0e0e10;border:1px solid var(--line);border-radius:12px;padding:15px 14px;color:var(--ink);font:inherit;font-size:16px}
-  .quick input:focus{outline:none;border-color:var(--gold)}
-  .quick .q-consent{display:flex;gap:10px;align-items:flex-start;margin:12px 0 14px;color:var(--muted);font-size:13px;line-height:1.45}
-  .quick .q-consent input{margin-top:3px;width:18px;height:18px;flex:0 0 18px;accent-color:var(--gold)}
-  .quick .btn{width:100%}
-  .quick .q-note{margin:10px 0 0;text-align:center;color:var(--muted);font-size:12.5px}
-  .quick .q-msg{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:600;font-size:14.5px}
-  .quick .q-msg.ok{display:block;background:rgba(60,180,110,.14);color:#7ee2a8;border:1px solid rgba(60,180,110,.4)}
-  .quick .q-msg.err{display:block;background:rgba(226,33,63,.14);color:#ff8fa1;border:1px solid rgba(226,33,63,.4)}
-  .cookie-bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:80;display:none;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:rgba(22,22,24,.97);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--muted);font-size:13px;box-shadow:0 20px 50px -20px rgba(0,0,0,.9)}
-  .cookie-bar.show{display:flex;flex-wrap:nowrap}
-  .cookie-bar span{flex:1 1 auto;font-size:12px;line-height:1.3}
-  @media(max-width:700px){.hero{padding-top:22px}.brands{margin-bottom:14px;padding:6px 14px}.hero h1{font-size:36px}}
-  .cookie-bar button{flex:0 0 auto;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
-  .cookie-bar .ck-ok{background:var(--gold);color:#17130a}
-  .cookie-bar .ck-no{background:transparent;color:var(--muted);border:1px solid var(--line)}
-  /* (22/12) APRESENTAÇÃO DA EMPRESA: quem somos, prémios, escritório, contactos */
-  .em-alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .em-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px}
-  @media(min-width:760px){.em-nums{grid-template-columns:repeat(4,1fr)}}
-  .em-num{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .em-num b{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(32px,4.4vw,50px);line-height:1;background:linear-gradient(135deg,#F3E2B6,#D4AF5F);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .em-num span{display:block;color:var(--muted);font-size:14px;margin-top:8px}
-  .em-cards{display:grid;gap:16px;margin-top:22px}
-  @media(min-width:860px){.em-cards{grid-template-columns:repeat(3,1fr)}}
-  .em-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:8px}
-  .em-card .tag{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:999px;padding:5px 12px}
-  .em-card h3{font-size:23px;margin-top:6px}
-  .em-card p{color:var(--muted);margin:0;font-size:15.5px}
-  .em-premios{display:grid;gap:18px;margin-top:38px}
-  @media(min-width:760px){.em-premios{grid-template-columns:repeat(2,1fr)}}
-  .em-premio{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,rgba(212,175,95,.10),rgba(212,175,95,.02));border:1px solid var(--line-gold);border-radius:var(--radius);padding:18px}
-  .em-premio img{border-radius:12px;aspect-ratio:3/4;object-fit:cover;width:150px;height:auto}
-  .em-premio small{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11.5px}
-  .em-premio h3{font-size:clamp(22px,2.6vw,30px);margin:8px 0 6px}
-  .em-premio p{color:var(--muted);margin:0;font-size:15px}
-  @media(max-width:460px){.em-premio{grid-template-columns:104px 1fr;gap:14px}.em-premio img{width:104px}}
-  .em-fotos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:38px}
-  @media(min-width:860px){.em-fotos{grid-template-columns:repeat(4,1fr)}}
-  .em-fotos figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:4/5}
-  .em-fotos img{width:100%;height:100%;object-fit:cover}
-  .em-fotos figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;font-size:13px;font-weight:600;background:linear-gradient(180deg,transparent,rgba(11,11,12,.85))}
-  .em-cont{display:grid;gap:18px;margin-top:38px}
-  @media(min-width:900px){.em-cont{grid-template-columns:1fr 1fr}}
-  .em-caixa{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:18px;align-content:start}
-  .em-linha{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
-  .em-linha i{width:44px;height:44px;border-radius:12px;background:rgba(212,175,95,.12);border:1px solid var(--line-gold);display:grid;place-items:center;font-style:normal;font-size:19px}
-  .em-linha small{display:block;color:var(--muted);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
-  .em-linha b,.em-linha a{font-size:17.5px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
-  .em-linha a:hover{color:var(--gold-soft)}
-  .em-botoes{display:flex;flex-wrap:wrap;gap:12px}
-  .em-mapa{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:360px;background:var(--card)}
-  .em-mapa iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
-  section[id]{scroll-margin-top:72px}
-  /* (22/12) prémios em destaque no topo, troféus sem fundo */
-  .pr-top{padding:54px 0 62px;background:radial-gradient(900px 420px at 50% 55%,rgba(212,175,95,.16),transparent 70%),var(--bg);border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);overflow:hidden}
-  .pr-cab{text-align:center}
-  .pr-cab h2 em{font-style:normal;color:var(--gold)}
-  .pr-grid{display:grid;gap:22px;margin-top:34px}
-  @media(min-width:820px){.pr-grid{grid-template-columns:1fr 1fr;gap:28px}}
-  .pr-item{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,rgba(212,175,95,.13),rgba(212,175,95,.02) 70%);border:1px solid var(--line-gold);border-radius:26px;padding:26px 30px}
-  .pr-foto{position:relative;display:grid;place-items:center}
-  .pr-foto::before{content:"";position:absolute;width:150%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(243,226,182,.30),transparent 62%)}
-  .pr-foto img{position:relative;height:clamp(230px,26vw,340px);width:auto;filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))}
-  .pr-txt small{display:block;color:var(--gold);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
-  .pr-txt h3{font-size:clamp(30px,3.8vw,50px);margin:8px 0 10px;line-height:1}
-  .pr-txt p{margin:0;color:var(--gold-soft);font-weight:600;font-size:16px}
-  @media(max-width:520px){.pr-item{padding:20px;gap:16px}.pr-foto img{height:190px}}
-  /* (22/12) prémios passam a ser a primeira coisa da página: versão mais compacta */
-  .pr-top{padding:22px 0 28px}.pr-cab .eyebrow{margin-bottom:0}.pr-grid{margin-top:14px!important}
-  .pr-cab h2{font-size:clamp(26px,4vw,44px)}
-  .pr-grid{margin-top:20px;grid-template-columns:1fr 1fr;gap:14px}
-  @media(min-width:820px){.pr-grid{gap:24px}}
-  .pr-item{padding:16px 26px;gap:22px}
-  .pr-foto img{height:clamp(150px,17vw,230px)}
-  .pr-txt h3{font-size:clamp(24px,3.2vw,42px)}
-  @media(max-width:640px){.pr-item{grid-template-columns:1fr;justify-items:center;text-align:center;padding:14px 10px;gap:8px;border-radius:18px}.pr-foto img{height:150px}.pr-txt small{font-size:11px}.pr-txt h3{font-size:21px;margin:4px 0 4px}.pr-txt p{font-size:13px}.pr-cab .eyebrow{font-size:10.5px;margin-bottom:8px}}
+  @media(min-width:900px){.sticky-cta{display:none}}
+  .cookie-bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:80;display:none;gap:10px;align-items:center;background:var(--pano-2);border:1px solid var(--fio-forte);border-radius:12px;padding:10px 12px;max-width:560px;margin:0 auto}
+  .cookie-bar.show{display:flex}
+  .cookie-bar span{flex:1 1 auto;font-size:12.5px;line-height:1.3;color:var(--cinza)}
+  .cookie-bar button{flex:0 0 auto;border:0;border-radius:8px;padding:9px 13px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+  .cookie-bar .ck-ok{background:var(--ouro-claro);color:#17130a}
+  .cookie-bar .ck-no{background:transparent;color:var(--cinza);border:1px solid var(--fio-forte)}
 </style>
 <!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
 <script>
@@ -283,77 +264,42 @@
 </head>
 <body>
 
-<div class="top-banner">Próxima formação a <b>11 de janeiro de 2027</b> · vagas limitadas · candidata-te já</div>
+<div class="top-banner">A próxima formação começa a <b>11 de janeiro de 2027</b>. As vagas são limitadas.</div>
 
 <header class="nav">
   <div class="nav-inner">
-    <div class="logo-row">
-      <svg width="36" height="36" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <path d="M22 3 L38 9 V20 C38 30 31 37.5 22 41 C13 37.5 6 30 6 20 V9 Z" stroke="#D4AF5F" stroke-width="1.8" fill="#1a1a1d"/>
-        <path d="M23.5 12 L16.5 22 H20.5 L19 31 L26 21 H22.5 L23.5 12 Z" fill="#E2213F"/>
-        <path d="M26.5 17 A5 5 0 0 1 30.5 21.5" stroke="#D4AF5F" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        <path d="M24.8 13.2 A10.5 10.5 0 0 1 34.5 22" stroke="#D4AF5F" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".8"/>
-      </svg>
-      <div class="logo">SUPREME<span>®</span></div>
-    </div>
-    <nav class="nav-links">
-      <a href="#porque">Porquê nós</a>
-      <a href="#premios">Prémios</a>
-      <a href="#remuneracao">Remuneração</a>
-      <a href="#processo">Como funciona</a>
+    <a class="marca" href="#inicio" aria-label="Supreme Sales Experts, início"><b>SUPREME</b><span>Sales Experts</span></a>
+    <nav class="nav-links" aria-label="Secções">
       <a href="#faq">Perguntas</a>
       <a href="#contactos">Contactos</a>
     </nav>
-    <a href="#quickForm" class="btn btn-primary btn-small">Candidatar-me →</a>
+    <a href="#quickForm" class="btn btn-primary btn-small">Candidatar-me</a>
   </div>
 </header>
 
 <main>
 
-<!-- PRÉMIOS (em destaque) -->
-<section class="pr-top" id="premios">
-  <div class="wrap">
-    <div class="pr-cab">
-      <div class="eyebrow">Field Marketing Summit 2026 · Vodafone</div>
-    </div>
-    <div class="pr-grid">
-      <article class="pr-item">
-        <div class="pr-foto"><img src="img/trofeu-chefe.webp" alt="Troféu dourado em forma de microfone: Melhor Chefe de Equipa Zona Centro, Field Marketing Summit 2026" width="322" height="760"></div>
-        <div class="pr-txt"><small>Melhor</small><h3>Chefe de Equipa</h3><p>Zona Centro · 2026</p></div>
-      </article>
-      <article class="pr-item">
-        <div class="pr-foto"><img src="img/trofeu-comercial.webp" alt="Troféu dourado em forma de microfone: Melhor Comercial Zona Centro, Field Marketing Summit 2026" width="324" height="760"></div>
-        <div class="pr-txt"><small>Melhor</small><h3>Comercial</h3><p>Zona Centro · 2026</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- HERO -->
+<!-- TOPO: prémios + título + candidatura rápida -->
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
-    <div>
-      <div class="brands"><span class="n">VODAFONE</span><i></i><span class="n">REPSOL</span><i></i><span class="n">PROSEGUR</span></div>
-      <h1>Uma carteira.<br><em>Três marcas de topo.</em><br>O teu horário.</h1>
+    <div class="hero-txt">
+      <h1>Uma carteira.<br><i>Três marcas de topo.</i><br>O teu horário.</h1>
       <form class="quick" id="quickForm" novalidate>
         <h3>Candidata-te em 20 segundos</h3>
         <p class="q-sub">Deixa o teu nome e telemóvel. Nós ligamos-te.</p>
         <div class="q-row">
-          <input type="text" id="qNome" name="qNome" placeholder="O teu nome" autocomplete="name" required>
-          <input type="tel" id="qContacto" name="qContacto" placeholder="Telemóvel (9XX XXX XXX)" autocomplete="tel" inputmode="tel" required>
+          <input type="text" id="qNome" name="qNome" placeholder="O teu nome" autocomplete="name" aria-label="O teu nome" required>
+          <input type="tel" id="qContacto" name="qContacto" placeholder="Telemóvel (9XX XXX XXX)" autocomplete="tel" inputmode="tel" aria-label="Telemóvel" required>
         </div>
         <label class="q-consent">
           <input type="checkbox" id="qConsent" required>
           <span>Autorizo o contacto para efeitos de recrutamento e o tratamento dos meus dados pessoais para este fim.</span>
         </label>
-        <button type="submit" class="btn btn-primary" id="qBtn">Quero candidatar-me →</button>
+        <button type="submit" class="btn btn-primary" id="qBtn">Quero candidatar-me</button>
         <div class="q-msg" id="qMsg" role="status" aria-live="polite"></div>
-        <p class="q-note">Full-time · 35h semanais · presencial em Coimbra · início a 11 de janeiro</p>
+        <p class="q-note">Full-time de 35 horas semanais, presencial em Coimbra, com início a 11 de janeiro.</p>
       </form>
-      <p class="lead">Gere clientes <b>Vodafone, Repsol e Prosegur Alarmes</b> numa estrutura que <b>duplicou resultados nos últimos 12 meses</b>. 35h semanais, horário à tua escolha entre as 09:00 e as 21:00, leads qualificadas e as comissões mais competitivas de telecomunicações em Coimbra.</p>
-      <div class="hero-cta">
-        <a href="#remuneracao" class="btn btn-ghost">Ver remuneração</a>
-      </div>
+      <p class="lead">Gere clientes <b>Vodafone, Repsol e Prosegur Alarmes</b> numa estrutura que <b>duplicou resultados nos últimos 12 meses</b>. Trabalhas 35 horas por semana, no horário que escolheres entre as 09:00 e as 21:00, com leads qualificadas e as comissões mais competitivas de telecomunicações em Coimbra.</p>
       <div class="countdown" id="countdown" aria-live="off">
         <div class="cd-label">A formação começa em</div>
         <div class="cd-box"><b id="cdD">--</b><span>dias</span></div>
@@ -362,7 +308,63 @@
       </div>
     </div>
 
-    <div class="video-frame">
+    <div class="palco" id="premios">
+      <figure class="trofeu">
+        <img src="img/trofeu-chefe.webp" alt="Troféu dourado em forma de microfone: Melhor Chefe de Equipa da Zona Centro" width="322" height="760">
+        <figcaption><b>Melhor Chefe de Equipa</b><span>Zona Centro, 2026</span></figcaption>
+      </figure>
+      <figure class="trofeu">
+        <img src="img/trofeu-comercial.webp" alt="Troféu dourado em forma de microfone: Melhor Comercial da Zona Centro" width="324" height="760">
+        <figcaption><b>Melhor Comercial</b><span>Zona Centro, 2026</span></figcaption>
+      </figure>
+      <p class="palco-nota">Prémios do Field Marketing Summit 2026 da Vodafone</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUATRO FACTOS -->
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>×2</b><span>resultados nos últimos 12 meses</span></div>
+    <div class="stat"><b>3</b><span>marcas de topo numa só carteira</span></div>
+    <div class="stat"><b>35h</b><span>semanais, em horário flexível</span></div>
+    <div class="stat"><b>11 jan</b><span>arranque da próxima formação</span></div>
+  </div>
+</div>
+
+<!-- PORQUÊ -->
+<section class="sec" id="porque">
+  <div class="wrap">
+    <div class="cab cab-2">
+      <h2>Não é um emprego igual aos outros.</h2>
+      <p class="sec-lead">Uma estrutura feita para quem quer crescer depressa, com as ferramentas, os clientes e o apoio certos.</p>
+    </div>
+    <div class="razoes">
+      <div class="razao"><h3>O horário é teu</h3><p>35 horas por semana, à tua escolha entre as 09:00 e as 21:00, de segunda a sexta ou ao fim de semana. No primeiro mês, durante a formação, o horário é fixo.</p></div>
+      <div class="razao"><h3>As melhores comissões</h3><p>As comissões mais competitivas de telecomunicações em Coimbra, com prémios de qualidade e desempenho por cima.</p></div>
+      <div class="razao"><h3>Três marcas, uma carteira</h3><p>Vodafone, Repsol e Prosegur Alarmes. Acompanhas cada cliente em telecomunicações, energia e segurança, e cada contacto rende mais.</p></div>
+      <div class="razao"><h3>Clientes qualificados</h3><p>Trabalhas com uma base de dados de clientes interessados, que já pediram informação. Não começas do zero: falas com quem quer ouvir a proposta.</p></div>
+      <div class="razao"><h3>Formação de topo</h3><p>Aprendes com as maiores referências nacionais, com treino prático e ferramentas inteligentes de apoio, antes de falares com clientes.</p></div>
+      <div class="razao"><h3>Equipa e apoio</h3><p>Escritório em Coimbra e back office disponível 7 dias por semana. Nunca estás sozinho com uma dúvida ou um cliente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCAS -->
+<section class="sec sec-pano" id="marcas">
+  <div class="wrap">
+    <div class="marcas">
+      <div class="marca-col"><small>Telecomunicações</small><h3>Vodafone</h3><p>Internet, televisão e telemóvel para casa e para empresas.</p></div>
+      <div class="marca-col"><small>Energia</small><h3>Repsol</h3><p>Eletricidade e gás, com simulação a partir da fatura do cliente.</p></div>
+      <div class="marca-col"><small>Segurança</small><h3>Prosegur Alarmes</h3><p>Alarmes para habitação e para negócio.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESCRITÓRIO + FRASE DA EQUIPA -->
+<section class="sec" id="escritorio">
+  <div class="wrap casa">
+    <div>
       <div class="video-card">
         <video id="teamVideo" playsinline preload="none" poster="poster.jpg" controls muted loop>
           <source src="video.mp4" type="video/mp4">
@@ -370,135 +372,63 @@
       </div>
       <p class="video-caption" id="videoCaption">Este é o escritório da Supreme, em Coimbra.</p>
     </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<div class="stats">
-  <div class="wrap stats-grid">
-    <div class="stat"><b>×2</b><span>resultados nos últimos 12 meses</span></div>
-    <div class="stat"><b>3</b><span>marcas de topo numa só carteira</span></div>
-    <div class="stat"><b>35h</b><span>semanais, horário flexível</span></div>
-    <div class="stat"><b>11 jan</b><span>arranque da próxima formação</span></div>
-  </div>
-</div>
-
-<!-- PORQUE -->
-<section id="porque">
-  <div class="wrap">
-    <div class="eyebrow">Porquê a Supreme</div>
-    <h2>Não é um emprego igual aos outros.</h2>
-    <p class="sec-lead">Uma estrutura feita para quem quer crescer depressa, com as ferramentas, os clientes e o apoio certos.</p>
-
-    <div class="why-grid">
-      <div class="why-card hl">
-        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>O horário é teu</h3>
-        <p>35h por semana, à tua escolha entre as 09:00 e as 21:00: de segunda a sexta ou ao fim de semana. No 1.º mês, durante a formação, o horário é fixo.</p>
-      </div>
-      <div class="why-card hl">
-        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <h3>As melhores comissões</h3>
-        <p>As comissões mais competitivas de telecomunicações em Coimbra, com prémios de qualidade e desempenho por cima.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6.3L12 16.6 6.4 19.5l1.1-6.3L3 8.9 9 8z"/></svg></div>
-        <h3>3 marcas, 1 carteira</h3>
-        <p>Vodafone, Repsol e Prosegur Alarmes. Acompanhas cada cliente em telecomunicações, energia e segurança, e cada contacto rende mais.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
-        <h3>Clientes qualificados</h3>
-        <p>Trabalhas com uma base de dados de clientes interessados, que já pediram informação. Não começas do zero: falas com quem quer ouvir a proposta.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
-        <h3>Formação de topo</h3>
-        <p>Aprendes com as maiores referências nacionais, com treino prático e ferramentas inteligentes de apoio, antes de falares com clientes.</p>
-      </div>
-      <div class="why-card">
-        <div class="why-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
-        <h3>Equipa e apoio</h3>
-        <p>Escritório em Coimbra e back office disponível 7 dias por semana. Nunca estás sozinho com uma dúvida ou um cliente.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MARCAS -->
-<section class="em-alt" id="marcas" style="padding:56px 0">
-  <div class="wrap">
-    <div class="eyebrow">As marcas</div>
-    <div class="em-cards" style="margin-top:0">
-      <article class="em-card"><span class="tag">Telecomunicações</span><h3>Vodafone</h3><p>Internet, televisão e telemóvel para casa e para empresas.</p></article>
-      <article class="em-card"><span class="tag">Energia</span><h3>Repsol</h3><p>Eletricidade e gás, com simulação a partir da fatura do cliente.</p></article>
-      <article class="em-card"><span class="tag">Segurança</span><h3>Prosegur Alarmes</h3><p>Alarmes para habitação e para negócio.</p></article>
+    <div>
+      <p class="frase">Na nossa equipa não procuramos desculpas. <i>Encontramos soluções.</i></p>
+      <p class="frase-nota">Procuramos compromisso e exigência. Aqui os resultados medem-se, e quem se esforça cresce depressa.</p>
     </div>
   </div>
 </section>
 
 <!-- REMUNERAÇÃO -->
-<section class="pay" id="remuneracao">
+<section class="sec sec-pano" id="remuneracao">
   <div class="wrap pay-grid">
     <div>
-      <div class="eyebrow">Remuneração</div>
       <h2>Ganhas desde o primeiro dia.</h2>
       <p class="sec-lead">Contrato de trabalho e bolsa de formação desde o início. Depois, o teu resultado define o teu ganho.</p>
     </div>
     <div class="pay-list">
-      <div class="pay-item"><div class="num">01</div><div><b>Bolsa de formação e contrato de trabalho</b><span>Bolsa durante a formação a partir de 11 de janeiro, com estabilidade e direitos desde o início</span></div></div>
-      <div class="pay-item"><div class="num">02</div><div><b>Comissões</b><span>As mais competitivas de telecomunicações em Coimbra</span></div></div>
-      <div class="pay-item"><div class="num">03</div><div><b>Prémios de qualidade e desempenho</b><span>Quem se esforça e entrega, ganha mais</span></div></div>
+      <div class="pay-item"><b>Bolsa de formação e contrato de trabalho</b><span>Bolsa durante a formação a partir de 11 de janeiro, com estabilidade e direitos desde o início.</span></div>
+      <div class="pay-item"><b>Comissões</b><span>As mais competitivas de telecomunicações em Coimbra.</span></div>
+      <div class="pay-item"><b>Prémios de qualidade e desempenho</b><span>Quem se esforça e entrega, ganha mais.</span></div>
     </div>
   </div>
 </section>
 
 <!-- PROCESSO -->
-<section id="processo">
+<section class="sec" id="processo">
   <div class="wrap">
-    <div class="eyebrow">Como funciona</div>
-    <h2>Da candidatura à tua carteira.</h2>
+    <div class="cab"><h2>Da candidatura à tua carteira.</h2></div>
     <div class="steps">
       <div class="step"><h3>Candidatas-te</h3><p>Preenches o formulário em 2 minutos. Podes anexar o CV, mas não é obrigatório.</p></div>
       <div class="step"><h3>Falamos contigo</h3><p>Entramos em contacto para te conhecermos e explicarmos tudo com detalhe.</p></div>
-      <div class="step on"><h3>Formação a 11 de janeiro</h3><p>No 1.º mês, com horário fixo e bolsa de formação, preparas-te com as maiores referências nacionais.</p></div>
-      <div class="step"><h3>Escolhes o teu horário</h3><p>Depois da formação, 35h semanais entre as 09:00 e as 21:00, de segunda a sexta ou ao fim de semana.</p></div>
+      <div class="step on"><h3>Formação a 11 de janeiro</h3><p>No primeiro mês, com horário fixo e bolsa de formação, preparas-te com as maiores referências nacionais.</p></div>
+      <div class="step"><h3>Escolhes o teu horário</h3><p>Depois da formação, 35 horas semanais entre as 09:00 e as 21:00, de segunda a sexta ou ao fim de semana.</p></div>
     </div>
   </div>
 </section>
 
-<!-- MANIFESTO -->
-<section class="manifesto">
-  <div class="wrap">
-    <p>Na nossa equipa não procuramos desculpas…<br><em>Encontramos soluções!</em></p>
-    <small>Procuramos compromisso e exigência. Aqui os resultados medem-se, e quem se esforça cresce depressa.</small>
-  </div>
-</section>
-
-<!-- FAQ + CANDIDATURA -->
-<section>
+<!-- PERGUNTAS + CANDIDATURA -->
+<section class="sec sec-pano">
   <div class="wrap combo-grid">
 
     <div id="faq">
-      <div class="eyebrow">Perguntas frequentes</div>
-      <h2 style="font-size:clamp(28px,4vw,42px)">Tudo o que queres saber.</h2>
+      <h2>Tudo o que queres saber.</h2>
       <div class="faq-list">
-        <details class="faq-item"><summary>Preciso de experiência para me candidatar? <span class="plus">+</span></summary>
+        <details class="faq-item"><summary>Preciso de experiência para me candidatar? <span class="plus" aria-hidden="true">+</span></summary>
           <p>Não. A experiência em telecomunicações, energia ou atendimento comercial é uma vantagem, mas atitude, compromisso e vontade de aprender pesam mais do que o currículo.</p></details>
-        <details class="faq-item"><summary>Quantas horas trabalho e posso escolher o horário? <span class="plus">+</span></summary>
-          <p>São 35 horas semanais, em full-time. Depois da formação, escolhes o teu horário entre as 09:00 e as 21:00, de segunda a sexta ou ao fim de semana. No 1.º mês, durante a formação, o horário é fixo.</p></details>
-        <details class="faq-item"><summary>Quando começa a formação? <span class="plus">+</span></summary>
+        <details class="faq-item"><summary>Quantas horas trabalho e posso escolher o horário? <span class="plus" aria-hidden="true">+</span></summary>
+          <p>São 35 horas semanais, em full-time. Depois da formação, escolhes o teu horário entre as 09:00 e as 21:00, de segunda a sexta ou ao fim de semana. No primeiro mês, durante a formação, o horário é fixo.</p></details>
+        <details class="faq-item"><summary>Quando começa a formação? <span class="plus" aria-hidden="true">+</span></summary>
           <p>A 11 de janeiro de 2027, no nosso escritório em Coimbra. As vagas são limitadas.</p></details>
-        <details class="faq-item"><summary>Como sou pago? <span class="plus">+</span></summary>
+        <details class="faq-item"><summary>Como sou pago? <span class="plus" aria-hidden="true">+</span></summary>
           <p>Tens contrato de trabalho e bolsa de formação desde o início, mais comissões e prémios de qualidade e desempenho.</p></details>
-        <details class="faq-item"><summary>Como funciona o apoio da equipa no dia a dia? <span class="plus">+</span></summary>
+        <details class="faq-item"><summary>Como funciona o apoio da equipa no dia a dia? <span class="plus" aria-hidden="true">+</span></summary>
           <p>Tens uma rede de back office disponível 7 dias por semana, por isso nunca estás sozinho a resolver uma dúvida ou a acompanhar um cliente.</p></details>
       </div>
     </div>
 
     <div id="candidatura">
-      <div class="eyebrow">Candidatura</div>
-      <h2 style="font-size:clamp(28px,4vw,42px)">Candidata-te já.</h2>
+      <h2>Candidata-te já.</h2>
       <p class="sec-lead" style="margin-top:12px">Entramos em contacto contigo em breve.</p>
 
       <form class="form-card" id="applyForm" novalidate>
@@ -548,7 +478,7 @@
         </div>
 
         <div class="field">
-          <label for="anexo">Anexa o teu CV <span class="hint">(opcional · PDF ou Word)</span></label>
+          <label for="anexo">Anexa o teu CV <span class="hint">(opcional, em PDF ou Word)</span></label>
           <label class="file-drop" for="anexo">
             <span id="fileLabel">Toca para escolher o ficheiro</span>
             <input type="file" id="anexo" name="anexo" accept=".pdf,.doc,.docx">
@@ -561,9 +491,9 @@
           <span>Autorizo o contacto para efeitos de recrutamento e o tratamento dos meus dados pessoais para este fim.</span>
         </label>
 
-        <button type="submit" class="btn btn-gold" id="submitBtn" style="width:100%">Enviar candidatura →</button>
+        <button type="submit" class="btn btn-gold" id="submitBtn" style="width:100%">Enviar candidatura</button>
         <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
-        <p class="form-note">Full-time · 35h semanais · Coimbra · Formação a 11 de janeiro de 2027</p>
+        <p class="form-note">Full-time de 35 horas semanais, em Coimbra. Formação a 11 de janeiro de 2027.</p>
       </form>
     </div>
 
@@ -571,20 +501,19 @@
 </section>
 
 <!-- CONTACTOS -->
-<section class="em-alt" id="contactos">
+<section class="sec" id="contactos">
   <div class="wrap">
-    <div class="eyebrow">Contactos</div>
-    <h2>Onde estamos.</h2>
-    <div class="em-cont">
-      <div class="em-caixa">
-        <div class="em-linha"><i aria-hidden="true">📍</i><div><small>Escritório</small><b>Estrada da Beira, Loja 162<br>3030-173 Coimbra</b></div></div>
-        <div class="em-linha"><i aria-hidden="true">✉️</i><div><small>Email para candidaturas</small><a href="mailto:recrutamento@supreme-sales.pt">recrutamento@supreme-sales.pt</a></div></div>
-        <div class="em-botoes">
-          <a class="btn btn-primary" href="https://maps.app.goo.gl/syM8drsHHpWVs7b26" target="_blank" rel="noopener">Abrir no Google Maps</a>
-          <a class="btn btn-ghost" href="#quickForm">Candidatar-me</a>
+    <div class="cab"><h2>Onde estamos.</h2></div>
+    <div class="cont">
+      <div class="cont-dados">
+        <div><small>Escritório</small><b>Estrada da Beira, Loja 162<br>3030-173 Coimbra</b></div>
+        <div><small>Email para candidaturas</small><a class="txt" href="mailto:recrutamento@supreme-sales.pt">recrutamento@supreme-sales.pt</a></div>
+        <div class="cont-botoes">
+          <a class="btn btn-ghost" href="https://maps.app.goo.gl/syM8drsHHpWVs7b26" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          <a class="btn btn-primary" href="#quickForm">Candidatar-me</a>
         </div>
       </div>
-      <div class="em-mapa">
+      <div class="mapa">
         <iframe title="Mapa do escritório Supreme, Estrada da Beira 162, Coimbra" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Estrada%20da%20Beira%20162%2C%203030-173%20Coimbra&output=embed"></iframe>
       </div>
     </div>
@@ -595,8 +524,8 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-logo">SUPREME SALES EXPERTS<span style="color:var(--gold);font-size:12px;vertical-align:super">®</span></div>
-    <p>Estrada da Beira, Loja 162 · 3030-173 Coimbra (Vale das Flores)</p>
+    <div class="foot-logo"><b>SUPREME</b><span>Sales Experts</span></div>
+    <p>Estrada da Beira, Loja 162, 3030-173 Coimbra (Vale das Flores)</p>
     <p>Vodafone, Repsol e Prosegur são marcas dos respetivos titulares.</p>
     <p>© 2026 Supreme. Todos os direitos reservados.</p>
   </div>
@@ -607,7 +536,7 @@
   <button type="button" class="ck-no" id="ckNo">Recusar</button>
   <button type="button" class="ck-ok" id="ckOk">Aceitar</button>
 </div>
-<div class="sticky-cta" id="stickyCta"><a href="#quickForm" class="btn btn-primary" id="stickyBtn">Candidatar-me →</a></div>
+<div class="sticky-cta" id="stickyCta"><a href="#quickForm" class="btn btn-primary" id="stickyBtn">Candidatar-me</a></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
@@ -780,15 +709,15 @@
       quick.querySelectorAll('input,button,label').forEach((el) => { el.style.display = 'none'; });
       quick.querySelector('.q-row').style.display = 'none';
       qMostra('ok', '✅ Candidatura recebida, ' + nome.split(' ')[0] + '! Vamos ligar-te. Se quiseres passar à frente, junta já a tua experiência e o CV (30 segundos).');
-      const mais = document.createElement('a'); mais.href = '#candidatura'; mais.className = 'btn btn-gold'; mais.style.cssText = 'width:100%;margin-top:12px'; mais.textContent = 'Juntar experiência e CV →';
+      const mais = document.createElement('a'); mais.href = '#candidatura'; mais.className = 'btn btn-gold'; mais.style.cssText = 'width:100%;margin-top:12px'; mais.textContent = 'Juntar experiência e CV';
       quick.appendChild(mais);
       const h2 = document.querySelector('#candidatura h2'); if (h2) h2.textContent = 'Já temos o teu contacto. Completa aqui.';
       const sl = document.querySelector('#candidatura .sec-lead'); if (sl) sl.textContent = 'Opcional: quem junta a experiência e o CV é contactado primeiro.';
-      submitBtn.textContent = 'Juntar à minha candidatura →';
-      const sb2 = document.getElementById('stickyBtn'); if (sb2) { sb2.href = '#candidatura'; sb2.textContent = 'Juntar experiência e CV →'; }
+      submitBtn.textContent = 'Juntar à minha candidatura';
+      const sb2 = document.getElementById('stickyBtn'); if (sb2) { sb2.href = '#candidatura'; sb2.textContent = 'Juntar experiência e CV'; }
     } catch (err) {
       console.error(err); qMostra('err', 'Não foi possível enviar. Tenta outra vez.');
-      qBtn.disabled = false; qBtn.textContent = 'Quero candidatar-me →';
+      qBtn.disabled = false; qBtn.textContent = 'Quero candidatar-me';
     }
   });
 
@@ -840,7 +769,7 @@
       console.error(err);
       showStatus('err', 'Não foi possível enviar a candidatura. Tenta novamente.');
     } finally {
-      submitBtn.disabled = false; submitBtn.textContent = candidaturaRapida ? 'Juntar à minha candidatura →' : 'Enviar candidatura →';
+      submitBtn.disabled = false; submitBtn.textContent = candidaturaRapida ? 'Juntar à minha candidatura' : 'Enviar candidatura';
     }
   });
 </script>
