@@ -253,6 +253,35 @@
   .hero .lead{margin-top:26px}
   .rapida{padding:76px 0;border-bottom:1px solid var(--fio)}
   .rapida .quick{margin:0 auto;max-width:600px}
+  /* (22/12) topo novo: vídeo, frase e troféus encaixados numa só linha; a proposta vem a seguir */
+  .hero{padding:34px 0 46px}
+  .topo{display:grid;gap:26px;align-items:center}
+  .topo .palco{order:1;max-width:420px;margin:0 auto;width:100%}
+  .topo-frase{order:2}.topo-video{order:3}
+  .topo .trofeu img{height:clamp(150px,36vw,230px)}
+  .topo .trofeu figcaption{font-size:clamp(15px,3.9vw,19px);padding:10px 2px 6px}
+  .topo .frase{font-size:clamp(36px,9.4vw,58px)}
+  .topo .frase-nota{font-size:16.5px;margin-top:16px}
+  .topo .video-card{max-width:300px}
+  @media(min-width:700px) and (max-width:1039px){.topo{grid-template-columns:260px 1fr;column-gap:40px}.topo .palco{grid-column:1/-1}.topo-video{order:2}.topo-frase{order:3}}
+  @media(min-width:1040px){
+    .hero{padding:54px 0 64px}
+    .topo{grid-template-columns:270px minmax(0,1fr) auto;gap:52px}
+    .topo .palco{order:3;max-width:none;width:auto;margin:0;gap:10px;padding:0}
+    .topo-video{order:1}.topo-frase{order:2}
+    .topo .trofeu img{height:min(330px,40vh)}
+    .topo .trofeu figcaption{font-size:19px;padding:14px 2px 0}
+    .topo .frase{font-size:clamp(40px,4.5vw,66px)}
+    .topo .frase-nota{font-size:17.5px;margin-top:22px;max-width:38ch}
+    .topo .video-card{max-width:270px}
+  }
+  .oferta{padding:64px 0 70px;border-top:1px solid var(--fio)}
+  .oferta-grid{display:grid;gap:26px}
+  @media(min-width:900px){.oferta{padding:84px 0 88px}.oferta-grid{grid-template-columns:1.2fr .8fr;gap:56px;align-items:end}}
+  .oferta h1{font-size:clamp(42px,5.6vw,78px);line-height:.96}
+  .oferta h1 i{font-style:italic;color:var(--ouro-claro)}
+  .oferta .lead{color:var(--cinza);font-size:17.5px;max-width:54ch}
+  .oferta .lead b{color:var(--marfim);font-weight:600}
 </style>
 <!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
 <script>
@@ -279,21 +308,21 @@
 
 <main>
 
-<!-- TOPO: prémios + título + candidatura rápida -->
+<!-- TOPO: vídeo do escritório + frase da equipa + os dois prémios -->
 <section class="hero" id="inicio">
-  <div class="wrap hero-grid">
-    <div class="hero-txt">
-      <h1>Uma carteira.<br><i>Três marcas de topo.</i><br>O teu horário.</h1>
-      <p class="lead">Gere clientes <b>Vodafone, Repsol e Prosegur Alarmes</b> numa estrutura que <b>duplicou resultados nos últimos 12 meses</b>. Trabalhas 35 horas por semana, no horário que escolheres entre as 09:00 e as 21:00, com leads qualificadas e as comissões mais competitivas de telecomunicações em Coimbra.</p>
-      <div class="hero-cta"><a href="#quickForm" class="btn btn-primary">Candidatar-me</a><a href="#remuneracao" class="btn btn-ghost">Ver remuneração</a></div>
-      <div class="countdown" id="countdown" aria-live="off">
-        <div class="cd-label">A formação começa em</div>
-        <div class="cd-box"><b id="cdD">--</b><span>dias</span></div>
-        <div class="cd-box"><b id="cdH">--</b><span>horas</span></div>
-        <div class="cd-box"><b id="cdM">--</b><span>min</span></div>
+  <div class="wrap topo">
+    <div class="topo-video">
+      <div class="video-card">
+        <video id="teamVideo" playsinline preload="none" poster="poster.jpg" controls muted loop>
+          <source src="video.mp4" type="video/mp4">
+        </video>
       </div>
+      <p class="video-caption" id="videoCaption">Este é o escritório da Supreme, em Coimbra.</p>
     </div>
-
+    <div class="topo-frase">
+      <p class="frase">Na nossa equipa não procuramos desculpas. <i>Encontramos soluções.</i></p>
+      <p class="frase-nota">Procuramos compromisso e exigência. Aqui os resultados medem-se, e quem se esforça cresce depressa.</p>
+    </div>
     <div class="palco" id="premios">
       <figure class="trofeu">
         <img src="img/trofeu-chefe.webp" alt="Troféu dourado em forma de microfone: Melhor Chefe de Equipa da Zona Centro" width="322" height="760">
@@ -307,20 +336,18 @@
   </div>
 </section>
 
-<!-- ESCRITÓRIO + FRASE DA EQUIPA -->
-<section class="sec" id="escritorio" style="padding-top:44px">
-  <div class="wrap casa">
+<!-- A PROPOSTA: título + texto + contagem -->
+<section class="oferta" id="oferta">
+  <div class="wrap oferta-grid">
+    <h1>Uma carteira.<br><i>Três marcas de topo.</i><br>O teu horário.</h1>
     <div>
-      <div class="video-card">
-        <video id="teamVideo" playsinline preload="none" poster="poster.jpg" controls muted loop>
-          <source src="video.mp4" type="video/mp4">
-        </video>
+      <p class="lead">Gere clientes <b>Vodafone, Repsol e Prosegur Alarmes</b> numa estrutura que <b>duplicou resultados nos últimos 12 meses</b>. Trabalhas 35 horas por semana, no horário que escolheres entre as 09:00 e as 21:00, com leads qualificadas e as comissões mais competitivas de telecomunicações em Coimbra.</p>
+      <div class="countdown" id="countdown" aria-live="off">
+        <div class="cd-label">A formação começa em</div>
+        <div class="cd-box"><b id="cdD">--</b><span>dias</span></div>
+        <div class="cd-box"><b id="cdH">--</b><span>horas</span></div>
+        <div class="cd-box"><b id="cdM">--</b><span>min</span></div>
       </div>
-      <p class="video-caption" id="videoCaption">Este é o escritório da Supreme, em Coimbra.</p>
-    </div>
-    <div>
-      <p class="frase">Na nossa equipa não procuramos desculpas. <i>Encontramos soluções.</i></p>
-      <p class="frase-nota">Procuramos compromisso e exigência. Aqui os resultados medem-se, e quem se esforça cresce depressa.</p>
     </div>
   </div>
 </section>
