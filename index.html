@@ -307,6 +307,29 @@
   /* (22/12) contagem decrescente na faixa do topo */
   .top-banner{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px}
   .top-banner .tb-cd b{font-variant-numeric:tabular-nums;display:inline-block;min-width:1.25em;text-align:center}
+  /* (22/12) a candidatura assenta numa base clara, para se destacar do fundo preto */
+  .form-card{background:#f4efe6;border:0;color:#16130d;box-shadow:0 30px 80px -30px rgba(240,223,176,.35)}
+  .form-card label,.form-card legend{color:#16130d}
+  .form-card .hint{color:#6f6758}
+  .form-card input[type=text],.form-card input[type=tel],.form-card textarea{background:#fff;border-color:#d3c9b4;color:#16130d}
+  .form-card input::placeholder,.form-card textarea::placeholder{color:#9a917e}
+  .form-card input:focus,.form-card textarea:focus{border-color:#16130d}
+  .form-card .radio-opt{background:#fff;border-color:#d3c9b4;color:#16130d}
+  .form-card .file-drop{border-color:#b9ad93;color:#5f5849;background:#fbf8f2}
+  .form-card .file-drop:hover{border-color:#16130d;color:#16130d}
+  .form-card .file-name{color:#7a5c12}
+  .form-card .consent{color:#5f5849}
+  .form-card .consent input{accent-color:var(--vermelho)}
+  .form-card .form-note{color:#6f6758}
+  .form-card .btn{background:var(--vermelho);color:#fff}
+  .form-card .btn:hover{background:var(--vermelho-esc)}
+  .form-card .status-msg.ok{background:#dff3e6;color:#14532d;border-color:#86c9a0}
+  .form-card .status-msg.err{background:#fde3e6;color:#8a0f1e;border-color:#f0a3ad}
+  .form-card :focus-visible{outline-color:#16130d}
+  /* (22/12) o botão «Candidatar-me» pisca muito suavemente (um halo que cresce e desaparece) */
+  @keyframes pisca{0%,100%{box-shadow:0 0 0 0 rgba(227,18,43,.55);filter:brightness(1)}50%{box-shadow:0 0 0 9px rgba(227,18,43,0);filter:brightness(1.12)}}
+  .pisca{animation:pisca 2.6s ease-in-out infinite}
+  .pisca:hover{animation-play-state:paused}
 </style>
 <!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
 <script>
@@ -327,7 +350,7 @@
       <a href="#faq">Perguntas</a>
       <a href="#contactos">Contactos</a>
     </nav>
-    <a href="#candidatura" class="btn btn-primary btn-small">Candidatar-me</a>
+    <a href="#candidatura" class="btn btn-primary btn-small pisca">Candidatar-me</a>
   </div>
 </header>
 
@@ -561,7 +584,7 @@
   <button type="button" class="ck-no" id="ckNo">Recusar</button>
   <button type="button" class="ck-ok" id="ckOk">Aceitar</button>
 </div>
-<div class="sticky-cta" id="stickyCta"><a href="#candidatura" class="btn btn-primary" id="stickyBtn">Candidatar-me</a></div>
+<div class="sticky-cta" id="stickyCta"><a href="#candidatura" class="btn btn-primary pisca" id="stickyBtn">Candidatar-me</a></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
