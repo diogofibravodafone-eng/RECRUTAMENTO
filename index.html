@@ -338,6 +338,29 @@
   .gar-par i{font-style:normal;font-family:var(--serif);font-size:30px;line-height:1;color:var(--ouro-claro)}
   .gar-hor{margin-top:16px;color:var(--cinza);font-size:16.5px;line-height:1.5}
   .gar-hor b{color:var(--marfim);font-weight:700}
+  /* (22/12) topo afinado: três colunas alinhadas em cima e em baixo; factos em lista editorial */
+  .fatos{margin:26px 0 0;border-top:1px solid var(--fio-forte);max-width:520px}
+  .fato{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:baseline;padding:13px 0 14px;border-bottom:1px solid var(--fio)}
+  .fato dt{font-family:var(--serif);font-style:italic;font-size:23px;line-height:1.1;color:var(--ouro-claro)}
+  .fato dd{margin:0;font-weight:700;font-size:16.5px;line-height:1.4;color:var(--marfim)}
+  .fato dd span{display:block;font-weight:400;color:var(--cinza);font-size:15px}
+  .topo-lado .lead{font-size:16px;line-height:1.6}
+  @media(min-width:1040px){
+    .hero{padding:60px 0 68px}
+    .topo{grid-template-columns:290px minmax(0,1fr) 370px;gap:56px;align-items:stretch}
+    .topo .video-card{max-width:290px}
+    .topo-video{display:flex;flex-direction:column}
+    .topo-frase{padding-top:0;display:flex;flex-direction:column}
+    .topo .frase{font-size:clamp(40px,4.3vw,62px);line-height:1;margin-top:-6px}
+    .fatos{margin-top:auto}
+    .topo .frase + .fatos{padding-top:0}
+    .topo-lado{display:flex;flex-direction:column}
+    .topo-lado h1{font-size:46px;margin-top:-4px}
+    .topo-lado .lead{font-size:16px;margin-top:16px}
+    .topo .palco{max-width:none;width:100%;margin:auto 0 0;padding-top:22px;gap:6px}
+    .topo .trofeu img{height:min(290px,34vh)}
+    .topo .trofeu figcaption{font-size:19px;padding:12px 2px 0}
+  }
 </style>
 <!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
 <script>
@@ -377,14 +400,15 @@
     </div>
     <div class="topo-frase">
       <p class="frase">Na nossa equipa não procuramos desculpas. <i>Encontramos soluções.</i></p>
-      <div class="garantias">
-        <div class="gar-par"><span>Formação remunerada</span><span>Contrato de trabalho</span></div>
-        <p class="gar-hor"><b>35h por semana</b>, no horário que tu escolheres, entre as 09:00 e as 21:00.</p>
-      </div>
+      <dl class="fatos">
+        <div class="fato"><dt>Formação</dt><dd>Remunerada</dd></div>
+        <div class="fato"><dt>Contrato</dt><dd>De trabalho</dd></div>
+        <div class="fato"><dt>Horário</dt><dd>35h por semana, à tua escolha <span>entre as 09:00 e as 21:00</span></dd></div>
+      </dl>
     </div>
     <div class="topo-lado">
       <h1>Uma carteira.<br><i>Três marcas de topo.</i></h1>
-      <p class="lead">Gere clientes <b>Vodafone, Repsol e Prosegur Alarmes</b> numa estrutura que <b>duplicou resultados nos últimos 12 meses</b>. Trabalhas 35 horas por semana, no horário que escolheres entre as 09:00 e as 21:00, com <strong class="ouro">leads qualificadas e grátis</strong> e comissões médias de <b>170 a 220&nbsp;€ por cliente</b>.</p>
+      <p class="lead">Gere clientes <b>Vodafone, Repsol e Prosegur Alarmes</b> numa estrutura que <b>duplicou resultados nos últimos 12 meses</b>, com <strong class="ouro">leads qualificadas e grátis</strong> e comissões médias de <b>170 a 220&nbsp;€ por cliente</b>.</p>
       <div class="palco" id="premios">
       <figure class="trofeu">
         <img src="img/trofeu-chefe.webp" alt="Troféu dourado em forma de microfone: Melhor Chefe de Equipa da Zona Centro" width="322" height="760">
