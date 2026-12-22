@@ -303,7 +303,7 @@
       <a href="#faq">Perguntas</a>
       <a href="#contactos">Contactos</a>
     </nav>
-    <a href="#quickForm" class="btn btn-primary btn-small">Candidatar-me</a>
+    <a href="#candidatura" class="btn btn-primary btn-small">Candidatar-me</a>
   </div>
 </header>
 
@@ -389,27 +389,6 @@
       <div class="marca-col"><small>Energia</small><h3>Repsol</h3><p>Eletricidade e gás, com simulação a partir da fatura do cliente.</p></div>
       <div class="marca-col"><small>Segurança</small><h3>Prosegur Alarmes</h3><p>Alarmes para habitação e para negócio.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- CANDIDATURA RÁPIDA (fora do topo) -->
-<section class="sec rapida">
-  <div class="wrap">
-    <form class="quick" id="quickForm" novalidate>
-        <h3>Candidata-te em 20 segundos</h3>
-        <p class="q-sub">Deixa o teu nome e telemóvel. Nós ligamos-te.</p>
-        <div class="q-row">
-          <input type="text" id="qNome" name="qNome" placeholder="O teu nome" autocomplete="name" aria-label="O teu nome" required>
-          <input type="tel" id="qContacto" name="qContacto" placeholder="Telemóvel (9XX XXX XXX)" autocomplete="tel" inputmode="tel" aria-label="Telemóvel" required>
-        </div>
-        <label class="q-consent">
-          <input type="checkbox" id="qConsent" required>
-          <span>Autorizo o contacto para efeitos de recrutamento e o tratamento dos meus dados pessoais para este fim.</span>
-        </label>
-        <button type="submit" class="btn btn-primary" id="qBtn">Quero candidatar-me</button>
-        <div class="q-msg" id="qMsg" role="status" aria-live="polite"></div>
-        <p class="q-note">Full-time de 35 horas semanais, presencial em Coimbra, com início a 11 de janeiro.</p>
-    </form>
   </div>
 </section>
 
@@ -544,7 +523,7 @@
         <div><small>Email para candidaturas</small><a class="txt" href="mailto:recrutamento@supreme-sales.pt">recrutamento@supreme-sales.pt</a></div>
         <div class="cont-botoes">
           <a class="btn btn-ghost" href="https://maps.app.goo.gl/syM8drsHHpWVs7b26" target="_blank" rel="noopener">Abrir no Google Maps</a>
-          <a class="btn btn-primary" href="#quickForm">Candidatar-me</a>
+          <a class="btn btn-primary" href="#candidatura">Candidatar-me</a>
         </div>
       </div>
       <div class="mapa">
@@ -570,7 +549,7 @@
   <button type="button" class="ck-no" id="ckNo">Recusar</button>
   <button type="button" class="ck-ok" id="ckOk">Aceitar</button>
 </div>
-<div class="sticky-cta" id="stickyCta"><a href="#quickForm" class="btn btn-primary" id="stickyBtn">Candidatar-me</a></div>
+<div class="sticky-cta" id="stickyCta"><a href="#candidatura" class="btn btn-primary" id="stickyBtn">Candidatar-me</a></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
@@ -724,7 +703,7 @@
   // (20/12) candidatura rápida no topo: nome + telemóvel já contam como candidatura; o resto é opcional
   const quick = document.getElementById('quickForm'), qMsg = document.getElementById('qMsg'), qBtn = document.getElementById('qBtn');
   const qMostra = (tipo, txt) => { qMsg.className = 'q-msg ' + tipo; qMsg.textContent = txt; };
-  quick.addEventListener('submit', async (e) => {
+  if (quick) quick.addEventListener('submit', async (e) => {   // (22/12) a candidatura rápida foi retirada da página
     e.preventDefault();
     const nome = quick.qNome.value.trim(), tel = quick.qContacto.value.replace(/[^0-9+]/g, '');
     if (nome.length < 2) { qMostra('err', 'Escreve o teu nome.'); quick.qNome.focus(); return; }
