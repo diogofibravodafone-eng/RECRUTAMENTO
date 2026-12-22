@@ -304,6 +304,9 @@
     .topo-frase{padding-top:6px}
     .topo .frase{font-size:clamp(38px,4.1vw,60px)}
   }
+  /* (22/12) contagem decrescente na faixa do topo */
+  .top-banner{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px}
+  .top-banner .tb-cd b{font-variant-numeric:tabular-nums;display:inline-block;min-width:1.25em;text-align:center}
 </style>
 <!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
 <script>
@@ -315,7 +318,7 @@
 </head>
 <body>
 
-<div class="top-banner">A próxima formação começa a <b>11 de janeiro de 2027</b>. As vagas são limitadas.</div>
+<div class="top-banner"><span>A próxima formação começa a <b>11 de janeiro de 2027</b>.</span> <span class="tb-cd" id="countdown" aria-live="off">Faltam <b id="cdD">--</b> dias, <b id="cdH">--</b> horas e <b id="cdM">--</b> min.</span> <span>As vagas são limitadas.</span></div>
 
 <header class="nav">
   <div class="nav-inner">
@@ -344,12 +347,6 @@
     <div class="topo-frase">
       <p class="frase">Na nossa equipa não procuramos desculpas. <i>Encontramos soluções.</i></p>
       <p class="frase-nota">Procuramos compromisso, exigência e transparência comercial! Oferecemos as melhores comissões e as melhores leads!</p>
-      <div class="countdown" id="countdown" aria-live="off">
-        <div class="cd-label">A formação começa em</div>
-        <div class="cd-box"><b id="cdD">--</b><span>dias</span></div>
-        <div class="cd-box"><b id="cdH">--</b><span>horas</span></div>
-        <div class="cd-box"><b id="cdM">--</b><span>min</span></div>
-      </div>
     </div>
     <div class="topo-lado">
       <h1>Uma carteira.<br><i>Três marcas de topo.</i></h1>
