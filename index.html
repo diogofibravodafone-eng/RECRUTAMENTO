@@ -263,6 +263,15 @@
   .pr-txt h3{font-size:clamp(30px,3.8vw,50px);margin:8px 0 10px;line-height:1}
   .pr-txt p{margin:0;color:var(--gold-soft);font-weight:600;font-size:16px}
   @media(max-width:520px){.pr-item{padding:20px;gap:16px}.pr-foto img{height:190px}}
+  /* (22/12) prémios passam a ser a primeira coisa da página: versão mais compacta */
+  .pr-top{padding:22px 0 28px}.pr-cab .eyebrow{margin-bottom:0}.pr-grid{margin-top:14px!important}
+  .pr-cab h2{font-size:clamp(26px,4vw,44px)}
+  .pr-grid{margin-top:20px;grid-template-columns:1fr 1fr;gap:14px}
+  @media(min-width:820px){.pr-grid{gap:24px}}
+  .pr-item{padding:16px 26px;gap:22px}
+  .pr-foto img{height:clamp(150px,17vw,230px)}
+  .pr-txt h3{font-size:clamp(24px,3.2vw,42px)}
+  @media(max-width:640px){.pr-item{grid-template-columns:1fr;justify-items:center;text-align:center;padding:14px 10px;gap:8px;border-radius:18px}.pr-foto img{height:150px}.pr-txt small{font-size:11px}.pr-txt h3{font-size:21px;margin:4px 0 4px}.pr-txt p{font-size:13px}.pr-cab .eyebrow{font-size:10.5px;margin-bottom:8px}}
 </style>
 <!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
 <script>
@@ -300,6 +309,25 @@
 </header>
 
 <main>
+
+<!-- PRÉMIOS (em destaque) -->
+<section class="pr-top" id="premios">
+  <div class="wrap">
+    <div class="pr-cab">
+      <div class="eyebrow">Field Marketing Summit 2026 · Vodafone</div>
+    </div>
+    <div class="pr-grid">
+      <article class="pr-item">
+        <div class="pr-foto"><img src="img/trofeu-chefe.webp" alt="Troféu dourado em forma de microfone: Melhor Chefe de Equipa Zona Centro, Field Marketing Summit 2026" width="322" height="760"></div>
+        <div class="pr-txt"><small>Melhor</small><h3>Chefe de Equipa</h3><p>Zona Centro · 2026</p></div>
+      </article>
+      <article class="pr-item">
+        <div class="pr-foto"><img src="img/trofeu-comercial.webp" alt="Troféu dourado em forma de microfone: Melhor Comercial Zona Centro, Field Marketing Summit 2026" width="324" height="760"></div>
+        <div class="pr-txt"><small>Melhor</small><h3>Comercial</h3><p>Zona Centro · 2026</p></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- HERO -->
 <section class="hero" id="inicio">
@@ -341,26 +369,6 @@
         </video>
       </div>
       <p class="video-caption" id="videoCaption">Este é o escritório da Supreme, em Coimbra.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PRÉMIOS (em destaque) -->
-<section class="pr-top" id="premios">
-  <div class="wrap">
-    <div class="pr-cab">
-      <div class="eyebrow">Field Marketing Summit 2026 · Vodafone</div>
-      <h2>Premiados na <em>Zona Centro</em>.</h2>
-    </div>
-    <div class="pr-grid">
-      <article class="pr-item">
-        <div class="pr-foto"><img src="img/trofeu-chefe.webp" alt="Troféu dourado em forma de microfone: Melhor Chefe de Equipa Zona Centro, Field Marketing Summit 2026" width="322" height="760"></div>
-        <div class="pr-txt"><small>Melhor</small><h3>Chefe de Equipa</h3><p>Zona Centro · 2026</p></div>
-      </article>
-      <article class="pr-item">
-        <div class="pr-foto"><img src="img/trofeu-comercial.webp" alt="Troféu dourado em forma de microfone: Melhor Comercial Zona Centro, Field Marketing Summit 2026" width="324" height="760"></div>
-        <div class="pr-txt"><small>Melhor</small><h3>Comercial</h3><p>Zona Centro · 2026</p></div>
-      </article>
     </div>
   </div>
 </section>
