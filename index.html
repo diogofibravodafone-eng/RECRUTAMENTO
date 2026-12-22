@@ -88,16 +88,11 @@
   .palco{position:relative;order:-1;display:grid;grid-template-columns:1fr 1fr;align-items:end;justify-items:center;gap:8px;padding:0 6px;isolation:isolate}
   @media(min-width:980px){.palco{order:0;gap:18px;padding:0 10px}}
   .palco::before{content:"";position:absolute;z-index:-1;left:50%;bottom:6%;width:132%;aspect-ratio:1.2;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(240,223,176,.34),rgba(201,162,75,.12) 46%,transparent 72%)}
-  .palco::after{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;bottom:0;height:27%;background:linear-gradient(180deg,rgba(240,223,176,.13),transparent 85%);border-top:1px solid var(--fio-forte)}
   .trofeu{margin:0;text-align:center;width:100%}
     .trofeu img{height:clamp(170px,40vw,300px);width:auto;margin:0 auto;filter:drop-shadow(0 26px 22px rgba(0,0,0,.75))}
-  .trofeu figcaption{padding:14px 4px 22px}
-  .trofeu figcaption b{min-height:2.1em}
-  .trofeu figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.5vw,32px);line-height:1.05;color:var(--marfim)}
-  .trofeu figcaption span{display:block;margin-top:6px;font-size:13.5px;color:var(--ouro-claro);font-weight:600}
-  .palco-nota{grid-column:1/-1;font-size:13px;color:var(--cinza);text-align:center;padding:0 0 18px}
+  .trofeu figcaption{padding:16px 2px 26px;font-family:var(--serif);font-size:clamp(17px,2.05vw,27px);line-height:1.1;color:var(--ouro-claro);white-space:nowrap}
   @media(min-width:980px){.trofeu img{height:min(440px,50vh)}}
-  @media(max-width:979px){.trofeu figcaption{padding:8px 2px 10px}.trofeu figcaption span{font-size:12.5px;margin-top:3px}.palco-nota{padding-bottom:10px;font-size:12px}.hero{padding-top:26px}.hero-grid{gap:22px}.quick{margin-top:20px}}
+  @media(max-width:979px){.trofeu figcaption{padding:10px 2px 14px}.hero{padding-top:26px}.hero-grid{gap:22px}.quick{margin-top:20px}}
 
   /* candidatura rápida */
   .quick{margin-top:28px;background:var(--pano);border:1px solid var(--fio-forte);border-radius:18px;padding:24px;max-width:560px}
@@ -311,13 +306,12 @@
     <div class="palco" id="premios">
       <figure class="trofeu">
         <img src="img/trofeu-chefe.webp" alt="Troféu dourado em forma de microfone: Melhor Chefe de Equipa da Zona Centro" width="322" height="760">
-        <figcaption><b>Melhor Chefe de Equipa</b><span>Zona Centro, 2026</span></figcaption>
+        <figcaption>Melhor Chefe de Equipa</figcaption>
       </figure>
       <figure class="trofeu">
         <img src="img/trofeu-comercial.webp" alt="Troféu dourado em forma de microfone: Melhor Comercial da Zona Centro" width="324" height="760">
-        <figcaption><b>Melhor Comercial</b><span>Zona Centro, 2026</span></figcaption>
+        <figcaption>Melhor Comercial</figcaption>
       </figure>
-      <p class="palco-nota">Prémios do Field Marketing Summit 2026 da Vodafone</p>
     </div>
   </div>
 </section>
