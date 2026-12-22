@@ -8,8 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Supreme — Assistente Comercial | Vodafone, Repsol & Prosegur | Coimbra">
 <meta property="og:description" content="3 marcas de topo, uma só carteira de clientes. 35h flexíveis, comissões competitivas e formação a 11 de janeiro.">
-<meta property="og:image" content="https://recrutamento-smoky.vercel.app/poster.jpg">
-<meta property="og:url" content="https://recrutamento-smoky.vercel.app/">
+<meta property="og:image" content="https://www.supreme-sales.pt/poster.jpg">
+<meta property="og:url" content="https://www.supreme-sales.pt/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0C">
 
@@ -249,6 +249,20 @@
   .em-mapa{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:360px;background:var(--card)}
   .em-mapa iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
   section[id]{scroll-margin-top:72px}
+  /* (22/12) prémios em destaque no topo, troféus sem fundo */
+  .pr-top{padding:54px 0 62px;background:radial-gradient(900px 420px at 50% 55%,rgba(212,175,95,.16),transparent 70%),var(--bg);border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);overflow:hidden}
+  .pr-cab{text-align:center}
+  .pr-cab h2 em{font-style:normal;color:var(--gold)}
+  .pr-grid{display:grid;gap:22px;margin-top:34px}
+  @media(min-width:820px){.pr-grid{grid-template-columns:1fr 1fr;gap:28px}}
+  .pr-item{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,rgba(212,175,95,.13),rgba(212,175,95,.02) 70%);border:1px solid var(--line-gold);border-radius:26px;padding:26px 30px}
+  .pr-foto{position:relative;display:grid;place-items:center}
+  .pr-foto::before{content:"";position:absolute;width:150%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(243,226,182,.30),transparent 62%)}
+  .pr-foto img{position:relative;height:clamp(230px,26vw,340px);width:auto;filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))}
+  .pr-txt small{display:block;color:var(--gold);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+  .pr-txt h3{font-size:clamp(30px,3.8vw,50px);margin:8px 0 10px;line-height:1}
+  .pr-txt p{margin:0;color:var(--gold-soft);font-weight:600;font-size:16px}
+  @media(max-width:520px){.pr-item{padding:20px;gap:16px}.pr-foto img{height:190px}}
 </style>
 <!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
 <script>
@@ -275,7 +289,6 @@
     </div>
     <nav class="nav-links">
       <a href="#porque">Porquê nós</a>
-      <a href="#empresa">A empresa</a>
       <a href="#premios">Prémios</a>
       <a href="#remuneracao">Remuneração</a>
       <a href="#processo">Como funciona</a>
@@ -332,6 +345,26 @@
   </div>
 </section>
 
+<!-- PRÉMIOS (em destaque) -->
+<section class="pr-top" id="premios">
+  <div class="wrap">
+    <div class="pr-cab">
+      <div class="eyebrow">Field Marketing Summit 2026 · Vodafone</div>
+      <h2>Premiados na <em>Zona Centro</em>.</h2>
+    </div>
+    <div class="pr-grid">
+      <article class="pr-item">
+        <div class="pr-foto"><img src="img/trofeu-chefe.webp" alt="Troféu dourado em forma de microfone: Melhor Chefe de Equipa Zona Centro, Field Marketing Summit 2026" width="322" height="760"></div>
+        <div class="pr-txt"><small>Melhor</small><h3>Chefe de Equipa</h3><p>Zona Centro · 2026</p></div>
+      </article>
+      <article class="pr-item">
+        <div class="pr-foto"><img src="img/trofeu-comercial.webp" alt="Troféu dourado em forma de microfone: Melhor Comercial Zona Centro, Field Marketing Summit 2026" width="324" height="760"></div>
+        <div class="pr-txt"><small>Melhor</small><h3>Comercial</h3><p>Zona Centro · 2026</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- STATS -->
 <div class="stats">
   <div class="wrap stats-grid">
@@ -384,56 +417,14 @@
   </div>
 </section>
 
-<!-- A EMPRESA -->
-<section class="em-alt" id="empresa">
+<!-- MARCAS -->
+<section class="em-alt" id="marcas" style="padding:56px 0">
   <div class="wrap">
-    <div class="eyebrow">A empresa</div>
-    <h2>Quem é a Supreme.</h2>
-    <p class="sec-lead">Somos uma equipa comercial de Coimbra. Trabalhamos telecomunicações, energia e segurança com três marcas de referência e acompanhamos cada cliente até estar tudo a funcionar.</p>
-    <div class="em-nums">
-      <div class="em-num"><b>50+</b><span>comerciais na equipa</span></div>
-      <div class="em-num"><b>3</b><span>marcas de referência</span></div>
-      <div class="em-num"><b>2</b><span>prémios Zona Centro em 2026</span></div>
-      <div class="em-num"><b>1</b><span>escritório próprio em Coimbra</span></div>
-    </div>
-    <div class="em-cards">
+    <div class="eyebrow">As marcas</div>
+    <div class="em-cards" style="margin-top:0">
       <article class="em-card"><span class="tag">Telecomunicações</span><h3>Vodafone</h3><p>Internet, televisão e telemóvel para casa e para empresas.</p></article>
       <article class="em-card"><span class="tag">Energia</span><h3>Repsol</h3><p>Eletricidade e gás, com simulação a partir da fatura do cliente.</p></article>
       <article class="em-card"><span class="tag">Segurança</span><h3>Prosegur Alarmes</h3><p>Alarmes para habitação e para negócio.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- PRÉMIOS -->
-<section id="premios">
-  <div class="wrap">
-    <div class="eyebrow">Reconhecimento</div>
-    <h2>Premiados na Zona Centro.</h2>
-    <p class="sec-lead">No Field Marketing Summit 2026 da Vodafone, a equipa trouxe dois prémios para Coimbra.</p>
-    <div class="em-premios">
-      <article class="em-premio">
-        <img src="img/premio-chefe-equipa.jpg" alt="Troféu dourado em forma de microfone com a placa «Melhor Chefe de Equipa Zona Centro», Field Marketing Summit 2026" width="720" height="957" loading="lazy">
-        <div><small>Field Marketing Summit 2026</small><h3>Melhor Chefe de Equipa</h3><p>Zona Centro</p></div>
-      </article>
-      <article class="em-premio">
-        <img src="img/premio-comercial.jpg" alt="Troféu dourado em forma de microfone com a placa «Melhor Comercial Zona Centro», Field Marketing Summit 2026" width="720" height="957" loading="lazy">
-        <div><small>Field Marketing Summit 2026</small><h3>Melhor Comercial</h3><p>Zona Centro</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ESCRITÓRIO -->
-<section class="em-alt" id="escritorio">
-  <div class="wrap">
-    <div class="eyebrow">O nosso espaço</div>
-    <h2>Um escritório feito para a equipa.</h2>
-    <p class="sec-lead">Postos de trabalho equipados, salas de reunião e de formação, no Vale das Flores.</p>
-    <div class="em-fotos">
-      <figure><img src="img/escritorio-neon.jpg" alt="Letreiro luminoso Supreme na parede do escritório" loading="lazy" width="720" height="1280"><figcaption>Vale das Flores, Coimbra</figcaption></figure>
-      <figure><img src="img/escritorio-sala.jpg" alt="Sala de trabalho com secretárias brancas e cadeiras pretas e vermelhas" loading="lazy" width="720" height="1280"><figcaption>Sala de trabalho</figcaption></figure>
-      <figure><img src="img/escritorio-reuniao.jpg" alt="Sala de reuniões com mesa preta, cadeiras e ecrã na parede" loading="lazy" width="720" height="1280"><figcaption>Sala de reuniões</figcaption></figure>
-      <figure><img src="img/escritorio-posto.jpg" alt="Posto de trabalho com ecrã curvo a mostrar o logótipo Supreme Sales Experts" loading="lazy" width="720" height="1280"><figcaption>Posto de trabalho</figcaption></figure>
     </div>
   </div>
 </section>
@@ -579,10 +570,7 @@
     <div class="em-cont">
       <div class="em-caixa">
         <div class="em-linha"><i aria-hidden="true">📍</i><div><small>Escritório</small><b>Estrada da Beira, Loja 162<br>3030-173 Coimbra</b></div></div>
-        <div class="em-linha"><i aria-hidden="true">📞</i><div><small>Telefone</small><a href="tel:+351910644444">910 644 444</a></div></div>
-        <!-- EMAIL (ligar quando a caixa recrutamento@supreme-sales.pt existir)
-        <div class="em-linha"><i aria-hidden="true">✉️</i><div><small>Enviar currículo por email</small><a href="mailto:recrutamento@supreme-sales.pt">recrutamento@supreme-sales.pt</a></div></div>
-        -->
+        <div class="em-linha"><i aria-hidden="true">✉️</i><div><small>Email para candidaturas</small><a href="mailto:recrutamento@supreme-sales.pt">recrutamento@supreme-sales.pt</a></div></div>
         <div class="em-botoes">
           <a class="btn btn-primary" href="https://maps.app.goo.gl/syM8drsHHpWVs7b26" target="_blank" rel="noopener">Abrir no Google Maps</a>
           <a class="btn btn-ghost" href="#quickForm">Candidatar-me</a>
