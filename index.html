@@ -283,6 +283,27 @@
   .oferta .lead{color:var(--cinza);font-size:17.5px;max-width:54ch}
   .oferta .lead b{color:var(--marfim);font-weight:600}
   .oferta .lead .ouro{color:var(--ouro-claro);font-weight:700}
+  /* (22/12) o título e o texto da proposta ficam por cima dos troféus, na coluna da direita */
+  .topo-lado{order:1}
+  .topo-lado h1{font-size:clamp(34px,8.6vw,46px);line-height:.98}
+  .topo-lado h1 i{font-style:italic;color:var(--ouro-claro)}
+  .topo-lado .lead{color:var(--cinza);font-size:15.5px;line-height:1.55;margin-top:14px}
+  .topo-lado .lead b{color:var(--marfim);font-weight:600}
+  .lead .ouro{color:var(--ouro-claro);font-weight:700}
+  .topo-lado .palco{order:0;margin-top:14px}
+  @media(min-width:700px) and (max-width:1039px){.topo-lado{grid-column:1/-1;display:grid;grid-template-columns:1fr 300px;gap:10px 40px;align-items:center}.topo-lado .palco{grid-column:2;grid-row:1/3;margin:0}.topo-lado .lead{margin-top:0}}
+  @media(min-width:1040px){
+    .topo{grid-template-columns:260px minmax(0,1fr) 380px;gap:48px;align-items:start}
+    .topo-lado{order:3}
+    .topo-lado h1{font-size:40px}
+    .topo-lado .lead{font-size:15px}
+    .topo .trofeu img{height:min(250px,30vh)}
+    .topo .trofeu figcaption{font-size:18px;padding:10px 2px 0}
+    .topo .palco{max-width:330px;margin:16px auto 0}
+    .topo .video-card{max-width:260px}
+    .topo-frase{padding-top:6px}
+    .topo .frase{font-size:clamp(38px,4.1vw,60px)}
+  }
 </style>
 <!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
 <script>
@@ -323,8 +344,17 @@
     <div class="topo-frase">
       <p class="frase">Na nossa equipa não procuramos desculpas. <i>Encontramos soluções.</i></p>
       <p class="frase-nota">Procuramos compromisso e exigência. Aqui os resultados medem-se, e quem se esforça cresce depressa.</p>
+      <div class="countdown" id="countdown" aria-live="off">
+        <div class="cd-label">A formação começa em</div>
+        <div class="cd-box"><b id="cdD">--</b><span>dias</span></div>
+        <div class="cd-box"><b id="cdH">--</b><span>horas</span></div>
+        <div class="cd-box"><b id="cdM">--</b><span>min</span></div>
+      </div>
     </div>
-    <div class="palco" id="premios">
+    <div class="topo-lado">
+      <h1>Uma carteira.<br><i>Três marcas de topo.</i></h1>
+      <p class="lead">Gere clientes <b>Vodafone, Repsol e Prosegur Alarmes</b> numa estrutura que <b>duplicou resultados nos últimos 12 meses</b>. Trabalhas 35 horas por semana, no horário que escolheres entre as 09:00 e as 21:00, com <strong class="ouro">leads qualificadas</strong> e as comissões mais competitivas de telecomunicações em Coimbra.</p>
+      <div class="palco" id="premios">
       <figure class="trofeu">
         <img src="img/trofeu-chefe.webp" alt="Troféu dourado em forma de microfone: Melhor Chefe de Equipa da Zona Centro" width="322" height="760">
         <figcaption>Melhor Chefe de Equipa</figcaption>
@@ -333,21 +363,6 @@
         <img src="img/trofeu-comercial.webp" alt="Troféu dourado em forma de microfone: Melhor Comercial da Zona Centro" width="324" height="760">
         <figcaption>Melhor Comercial</figcaption>
       </figure>
-    </div>
-  </div>
-</section>
-
-<!-- A PROPOSTA: título + texto + contagem -->
-<section class="oferta" id="oferta">
-  <div class="wrap oferta-grid">
-    <h1>Uma carteira.<br><i>Três marcas de topo.</i><br>O teu horário.</h1>
-    <div>
-      <p class="lead">Gere clientes <b>Vodafone, Repsol e Prosegur Alarmes</b> numa estrutura que <b>duplicou resultados nos últimos 12 meses</b>. Trabalhas 35 horas por semana, no horário que escolheres entre as 09:00 e as 21:00, com <strong class="ouro">leads qualificadas</strong> e as comissões mais competitivas de telecomunicações em Coimbra.</p>
-      <div class="countdown" id="countdown" aria-live="off">
-        <div class="cd-label">A formação começa em</div>
-        <div class="cd-box"><b id="cdD">--</b><span>dias</span></div>
-        <div class="cd-box"><b id="cdH">--</b><span>horas</span></div>
-        <div class="cd-box"><b id="cdM">--</b><span>min</span></div>
       </div>
     </div>
   </div>
