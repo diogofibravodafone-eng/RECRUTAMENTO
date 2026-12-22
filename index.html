@@ -248,6 +248,11 @@
   .cookie-bar button{flex:0 0 auto;border:0;border-radius:8px;padding:9px 13px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
   .cookie-bar .ck-ok{background:var(--ouro-claro);color:#17130a}
   .cookie-bar .ck-no{background:transparent;color:var(--cinza);border:1px solid var(--fio-forte)}
+  /* (22/12) a candidatura rápida saiu do topo: passa a ter a sua faixa, a meio da página */
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero .lead{margin-top:26px}
+  .rapida{padding:76px 0;border-bottom:1px solid var(--fio)}
+  .rapida .quick{margin:0 auto;max-width:600px}
 </style>
 <!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
 <script>
@@ -279,22 +284,8 @@
   <div class="wrap hero-grid">
     <div class="hero-txt">
       <h1>Uma carteira.<br><i>Três marcas de topo.</i><br>O teu horário.</h1>
-      <form class="quick" id="quickForm" novalidate>
-        <h3>Candidata-te em 20 segundos</h3>
-        <p class="q-sub">Deixa o teu nome e telemóvel. Nós ligamos-te.</p>
-        <div class="q-row">
-          <input type="text" id="qNome" name="qNome" placeholder="O teu nome" autocomplete="name" aria-label="O teu nome" required>
-          <input type="tel" id="qContacto" name="qContacto" placeholder="Telemóvel (9XX XXX XXX)" autocomplete="tel" inputmode="tel" aria-label="Telemóvel" required>
-        </div>
-        <label class="q-consent">
-          <input type="checkbox" id="qConsent" required>
-          <span>Autorizo o contacto para efeitos de recrutamento e o tratamento dos meus dados pessoais para este fim.</span>
-        </label>
-        <button type="submit" class="btn btn-primary" id="qBtn">Quero candidatar-me</button>
-        <div class="q-msg" id="qMsg" role="status" aria-live="polite"></div>
-        <p class="q-note">Full-time de 35 horas semanais, presencial em Coimbra, com início a 11 de janeiro.</p>
-      </form>
       <p class="lead">Gere clientes <b>Vodafone, Repsol e Prosegur Alarmes</b> numa estrutura que <b>duplicou resultados nos últimos 12 meses</b>. Trabalhas 35 horas por semana, no horário que escolheres entre as 09:00 e as 21:00, com leads qualificadas e as comissões mais competitivas de telecomunicações em Coimbra.</p>
+      <div class="hero-cta"><a href="#quickForm" class="btn btn-primary">Candidatar-me</a><a href="#remuneracao" class="btn btn-ghost">Ver remuneração</a></div>
       <div class="countdown" id="countdown" aria-live="off">
         <div class="cd-label">A formação começa em</div>
         <div class="cd-box"><b id="cdD">--</b><span>dias</span></div>
@@ -370,6 +361,27 @@
       <div class="marca-col"><small>Energia</small><h3>Repsol</h3><p>Eletricidade e gás, com simulação a partir da fatura do cliente.</p></div>
       <div class="marca-col"><small>Segurança</small><h3>Prosegur Alarmes</h3><p>Alarmes para habitação e para negócio.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- CANDIDATURA RÁPIDA (fora do topo) -->
+<section class="sec rapida">
+  <div class="wrap">
+    <form class="quick" id="quickForm" novalidate>
+        <h3>Candidata-te em 20 segundos</h3>
+        <p class="q-sub">Deixa o teu nome e telemóvel. Nós ligamos-te.</p>
+        <div class="q-row">
+          <input type="text" id="qNome" name="qNome" placeholder="O teu nome" autocomplete="name" aria-label="O teu nome" required>
+          <input type="tel" id="qContacto" name="qContacto" placeholder="Telemóvel (9XX XXX XXX)" autocomplete="tel" inputmode="tel" aria-label="Telemóvel" required>
+        </div>
+        <label class="q-consent">
+          <input type="checkbox" id="qConsent" required>
+          <span>Autorizo o contacto para efeitos de recrutamento e o tratamento dos meus dados pessoais para este fim.</span>
+        </label>
+        <button type="submit" class="btn btn-primary" id="qBtn">Quero candidatar-me</button>
+        <div class="q-msg" id="qMsg" role="status" aria-live="polite"></div>
+        <p class="q-note">Full-time de 35 horas semanais, presencial em Coimbra, com início a 11 de janeiro.</p>
+    </form>
   </div>
 </section>
 
