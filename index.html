@@ -331,6 +331,13 @@
   .pisca{animation:pisca 2.6s ease-in-out infinite}
   .pisca:hover{animation-play-state:paused}
   .frase-nota .ouro{color:var(--ouro-claro);font-weight:700;display:block;margin-bottom:4px}
+  /* (22/12) formação remunerada + contrato: duas etiquetas douradas, e o horário por baixo */
+  .garantias{margin-top:26px;padding-top:22px;border-top:1px solid var(--fio-forte);max-width:520px}
+  .gar-par{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+  .gar-par span{font-family:var(--serif);font-size:clamp(21px,2.05vw,27px);line-height:1.1;color:#17130a;background:linear-gradient(180deg,#f6e9c4,#e6cf93);padding:9px 16px 10px;border-radius:10px;white-space:nowrap}
+  .gar-par i{font-style:normal;font-family:var(--serif);font-size:30px;line-height:1;color:var(--ouro-claro)}
+  .gar-hor{margin-top:16px;color:var(--cinza);font-size:16.5px;line-height:1.5}
+  .gar-hor b{color:var(--marfim);font-weight:700}
 </style>
 <!-- (20/12) Píxel da Meta: só mede depois de a pessoa aceitar os cookies -->
 <script>
@@ -370,7 +377,10 @@
     </div>
     <div class="topo-frase">
       <p class="frase">Na nossa equipa não procuramos desculpas. <i>Encontramos soluções.</i></p>
-      <p class="frase-nota"><strong class="ouro">Formação remunerada + contrato de trabalho</strong> 35h por semana no horário que tu escolheres (entre as 09:00 e as 21:00).</p>
+      <div class="garantias">
+        <div class="gar-par"><span>Formação remunerada</span><span>Contrato de trabalho</span></div>
+        <p class="gar-hor"><b>35h por semana</b>, no horário que tu escolheres, entre as 09:00 e as 21:00.</p>
+      </div>
     </div>
     <div class="topo-lado">
       <h1>Uma carteira.<br><i>Três marcas de topo.</i></h1>
