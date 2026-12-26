@@ -748,12 +748,9 @@
     if (!candidaturaRapida) dados.completo = false;   // quem já enviou a candidatura rápida continua completo
     try {
       const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      if (!rascunhoCriado) {
-        const { error } = await sb.from('candidaturas').insert({ id: draftId, ...dados });
-        if (!error) { rascunhoCriado = true; medirInicio(); }
-      } else {
-        await sb.from('candidaturas').update(dados).eq('id', draftId);
-      }
+      // (26/12) guarda pela função da base: o visitante não pode atualizar linhas diretamente, e a atualização falhava sem dar erro
+      const { error } = await sb.rpc('candidatura_guardar', { p_id: draftId, p: dados });
+      if (!error && !rascunhoCriado) { rascunhoCriado = true; medirInicio(); }
     } catch (err) { console.warn('Autosave falhou:', err); }
   }
   // (20/12) candidatura rápida no topo: nome + telemóvel já contam como candidatura; o resto é opcional
@@ -770,8 +767,7 @@
       const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       const dados = { nome, contacto: quick.qContacto.value.trim(), modalidade: 'full-time', completo: true, ...UTM };
       let erro = null;
-      if (rascunhoCriado) { const r = await sb.from('candidaturas').update(dados).eq('id', draftId); erro = r.error; }
-      else { const r = await sb.from('candidaturas').insert({ id: draftId, ...dados }); erro = r.error; }
+      { const r = await sb.rpc('candidatura_guardar', { p_id: draftId, p: dados }); erro = r.error; }
       if (erro) throw erro;
       rascunhoCriado = true; candidaturaRapida = true; medirCandidatura();
       form.nome.value = nome; form.contacto.value = quick.qContacto.value.trim(); document.getElementById('consentimento').checked = true;
@@ -822,8 +818,9 @@
       };
       // (21/12) se a pessoa já tem linha (rascunho ou candidatura rápida) atualiza essa mesma linha, para não ficar em duplicado
       let insertError = null;
-      if (rascunhoCriado) { const r = await sb.from('candidaturas').update(payload).eq('id', draftId); insertError = r.error; }
-      else { const r = await sb.from('candidaturas').insert({ id: draftId, ...payload }); insertError = r.error; if (!r.error) rascunhoCriado = true; }
+      // (26/12) a candidatura final é guardada pela função da base (na mesma linha do rascunho); antes a atualização não ficava gravada
+      clearTimeout(autosaveTimer);
+      { const r = await sb.rpc('candidatura_guardar', { p_id: draftId, p: payload }); insertError = r.error; if (!r.error) rascunhoCriado = true; }
       if (insertError) {
         const novoId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
         const retry = await sb.from('candidaturas').insert({ id: novoId, ...payload });
